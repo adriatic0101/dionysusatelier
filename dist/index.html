@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160D19">
+  <meta name="description" content="Explore Dionysus, a living world of wine-dark seas, golden cloud belts, and vineyard civilizations.">
+  <title>Dionysus — The Living Vintage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="Dionysus home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-4-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg>
+      <span>Dionysus</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="primary-nav" aria-label="Planet atlas">
+      <a href="#home">Home</a><a href="#geography">Geography</a><a href="#climate">Climate</a><a href="#society">Society</a>
+      <a href="#education">Education</a><a href="#government">Government</a><a href="#cuisine">Cuisine</a><a href="#transportation">Transportation</a>
+      <a href="#beliefs">Beliefs</a><a href="#resources">Resources</a><a href="#activities">Activities</a><a href="#legends">Legends</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" data-nav="Home">
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+      <div class="planet-wrap" aria-label="Illustration of planet Dionysus">
+        <div class="planet">
+          <div class="planet-light"></div><div class="continent c-one"></div><div class="continent c-two"></div>
+          <div class="mountains"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+        </div>
+        <div class="planet-shadow"></div>
+        <span class="moon"></span>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Planetary archive · Vintage 4821</div>
+        <h1>Dionysus</h1>
+        <p class="hero-subtitle">A World Where Every Season Tells a Story</p>
+        <p class="hero-intro">Across wine-dark oceans, living vineyards contour the land. Here, the vine is compass and calendar—shaping geography, culture, government, education, and the rituals of everyday life.</p>
+        <a class="primary-button" href="#geography"><span>Explore the planet</span><i aria-hidden="true"></i></a>
+      </div>
+      <div class="coordinates" aria-hidden="true"><span>α 17h 42m 09s</span><span>δ −08° 31′</span></div>
+      <div class="scroll-mark" aria-hidden="true"><span>Descend</span><i></i></div>
+    </section>
+
+    <section class="chapter geography" id="geography" data-nav="Geography">
+      <div class="section-number">I · THE TERRAIN</div>
+      <div class="section-heading reveal"><p class="kicker">Cartography of abundance</p><h2>A geography that grows</h2><p>Dionysus is not mapped in borders, but in flavors. Its continents shift subtly as root systems carve aquifers, raise terraces, and bind volcanic soil into living provinces.</p></div>
+      <div class="map-layout">
+        <div class="world-map reveal" aria-label="Interactive map of Dionysus regions">
+          <svg viewBox="0 0 760 470" role="img">
+            <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <path class="map-orbit" d="M70 235c60-180 560-220 635 10C660 440 110 460 70 235Z"/>
+            <path class="land active" data-region="vitis" d="M102 181c33-69 113-110 187-81 33 13 49 39 84 37 39-2 73-41 113-27 45 16 28 62 57 86 35 30 95 13 111 59 13 37-22 73-57 85-37 13-75 1-111 15-45 18-72 65-125 56-50-8-72-55-109-83-44-33-111-25-143-72-16-23-18-50-7-75Z"/>
+            <path class="inland" d="M214 171c30-31 79-35 115-10 17 12 28 33 48 37 31 6 57-31 88-22 24 7 38 37 29 60-11 29-46 32-69 48-31 23-47 70-88 72-35 1-54-35-81-52-24-15-61-17-70-45-9-29 8-64 28-88Z"/>
+            <path class="river" d="M165 205c67-3 78 68 143 63 66-5 76-68 142-70 51-2 72 43 137 38"/>
+            <g class="map-pin active" data-region="vitis" transform="translate(237 183)"><circle r="9"/><circle r="3"/><text x="15" y="5">VITIS CROWN</text></g>
+            <g class="map-pin" data-region="amaranth" transform="translate(465 195)"><circle r="9"/><circle r="3"/><text x="15" y="5">AMARANTH SEA</text></g>
+            <g class="map-pin" data-region="thyrsus" transform="translate(360 326)"><circle r="9"/><circle r="3"/><text x="15" y="5">THYRSUS RANGE</text></g>
+          </svg>
+          <div class="map-compass">N</div>
+        </div>
+        <div class="region-panel reveal" aria-live="polite">
+          <span class="data-label">Selected region</span><h3 id="region-title">The Vitis Crown</h3><p id="region-copy">A northern wreath of terraced highlands where grape-shaped peaks gather warm cloudfall. Root bridges connect villages across violet ravines.</p>
+          <div class="stat-pair"><div><strong id="region-alt">4,280 m</strong><span>Highest terrace</span></div><div><strong id="region-feature">Gold loam</strong><span>Dominant soil</span></div></div>
+          <div class="region-tabs" role="group" aria-label="Choose a region"><button class="active" data-region="vitis">Crown</button><button data-region="amaranth">Sea</button><button data-region="thyrsus">Range</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter climate" id="climate" data-nav="Climate">
+      <div class="section-number">II · THE ATMOSPHERE</div>
+      <div class="section-heading narrow reveal"><p class="kicker">Four movements of the sky</p><h2>Climate in a glass</h2><p>Two suns and a slow axial tilt create four expressive seasons. The atmosphere turns each into a planetary vintage, recorded by scent, color, and pressure.</p></div>
+      <div class="season-dial reveal">
+        <div class="dial-core"><span id="season-glyph">✦</span><small>Current movement</small><strong id="season-title">The Golden Rise</strong><p id="season-copy">Warm auroras wake dormant vines; dawn rain tastes faintly of citrus mineral.</p></div>
+        <button class="season-node active" data-season="rise" style="--angle:0deg"><span>Golden Rise</span></button>
+        <button class="season-node" data-season="veil" style="--angle:90deg"><span>Velvet Veil</span></button>
+        <button class="season-node" data-season="feast" style="--angle:180deg"><span>Great Feast</span></button>
+        <button class="season-node" data-season="still" style="--angle:270deg"><span>Silver Still</span></button>
+      </div>
+      <div class="climate-metrics reveal"><div><span>Day length</span><strong>29.4</strong><small>earth hours</small></div><div><span>Mean temperature</span><strong>19°</strong><small>celsius</small></div><div><span>Cloud composition</span><strong>Au</strong><small>golden pollen</small></div></div>
+    </section>
+
+    <section class="chapter society" id="society" data-nav="Society">
+      <div class="section-number">III · THE PEOPLE</div>
+      <div class="split-intro"><div class="section-heading reveal"><p class="kicker">Culture of the shared table</p><h2>No stranger leaves unnamed</h2></div><p class="lead reveal">Dionysians live in amphora-shaped cities clustered around communal gardens. Status is earned through stewardship: growing something well, teaching it freely, and leaving the soil richer.</p></div>
+      <div class="culture-grid">
+        <article class="feature-card tall reveal"><div class="card-art masks" aria-hidden="true"><i></i><i></i></div><span class="data-label">The social heart</span><h3>Symposia Commons</h3><p>Every district maintains an open hall where meals, debates, music, and civic announcements share the same long table.</p></article>
+        <article class="feature-card reveal"><div class="card-icon">∞</div><span class="data-label">Coming of age</span><h3>The First Pressing</h3><p>At sixteen, each citizen cultivates a vine and presents its first fruit as a promise of public service.</p></article>
+        <article class="feature-card reveal"><div class="card-icon">◉</div><span class="data-label">Language</span><h3>Vintner’s Cant</h3><p>Meaning lives in rhythm as much as words; pauses indicate respect, invitation, or joyful disagreement.</p></article>
+      </div>
+    </section>
+
+    <section class="chapter education" id="education" data-nav="Education">
+      <div class="section-number">IV · THE ACADEMIES</div>
+      <div class="section-heading reveal"><p class="kicker">Knowledge cultivated</p><h2>Every lesson has roots</h2><p>Learning happens in garden observatories called Lyceums, where ecology, philosophy, engineering, and art are taught as one continuous craft.</p></div>
+      <div class="academy-track reveal">
+        <div class="track-line"><span></span></div>
+        <button class="academy-step active" data-lesson="seed"><i>01</i><strong>Seed Years</strong><small>Ages 5–9</small></button>
+        <button class="academy-step" data-lesson="tend"><i>02</i><strong>Tending</strong><small>Ages 10–15</small></button>
+        <button class="academy-step" data-lesson="vintage"><i>03</i><strong>Vintage Path</strong><small>Ages 16–22</small></button>
+        <button class="academy-step" data-lesson="return"><i>04</i><strong>The Return</strong><small>Lifelong</small></button>
+      </div>
+      <div class="lesson-detail reveal"><span id="lesson-mark">SEED / 01</span><h3 id="lesson-title">Wonder before answers</h3><p id="lesson-copy">Children learn through sensory walks, star stories, pattern games, and caring for a shared plot. Questions are recorded before solutions are offered.</p></div>
+    </section>
+
+    <section class="chapter government" id="government" data-nav="Government">
+      <div class="section-number">V · THE CIVIC VINTAGE</div>
+      <div class="gov-layout">
+        <div class="section-heading reveal"><p class="kicker">Rule by three balances</p><h2>The Trivine Accord</h2><p>No law can pass from a single chamber. Knowledge, community, and ecology must each consent, ensuring every decision survives beyond its makers.</p><blockquote>“What cannot nourish the seventh harvest cannot govern the first.”</blockquote></div>
+        <div class="accord-diagram reveal" aria-label="Three chambers of Dionysian government">
+          <button class="accord-ring ring-one active" data-body="keepers"><span>Keepers<br><small>Memory</small></span></button>
+          <button class="accord-ring ring-two" data-body="voices"><span>Voices<br><small>People</small></span></button>
+          <button class="accord-ring ring-three" data-body="roots"><span>Roots<br><small>Ecology</small></span></button>
+          <div class="accord-center"><span id="accord-title">Keepers of Memory</span><small id="accord-copy">Historians test each proposal against precedent.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter cuisine" id="cuisine" data-nav="Cuisine">
+      <div class="section-number">VI · THE TABLE</div>
+      <div class="section-heading narrow reveal"><p class="kicker">Edible constellations</p><h2>A cuisine of light & shadow</h2><p>Meals balance sun-grown sweetness with cave-aged depth. Each plate is arranged as a small map of the season that produced it.</p></div>
+      <div class="menu-gallery">
+        <article class="dish-card reveal"><div class="dish dish-one" aria-hidden="true"><i></i><b></b><em></em></div><div><span>01 · Dawn course</span><h3>Helios Pearls</h3><p>Crystal grapes, saffron mist, toasted vine seed</p></div></article>
+        <article class="dish-card reveal"><div class="dish dish-two" aria-hidden="true"><i></i><b></b><em></em></div><div><span>02 · Field course</span><h3>Terrace Mosaic</h3><p>Ember root, purple grain, fermented leaf oil</p></div></article>
+        <article class="dish-card reveal"><div class="dish dish-three" aria-hidden="true"><i></i><b></b><em></em></div><div><span>03 · Night course</span><h3>Mooncellar Bloom</h3><p>Blue cave fruit, cream ash, nocturne honey</p></div></article>
+      </div>
+    </section>
+
+    <section class="chapter transportation" id="transportation" data-nav="Transportation">
+      <div class="section-number">VII · THE LIVING WAYS</div>
+      <div class="transport-layout">
+        <div class="section-heading reveal"><p class="kicker">Motion without scars</p><h2>Travel along the vine</h2><p>Magnetic pathways follow ancient root networks rather than cutting through them. Silent vehicles borrow energy from the planetary field and return it while braking.</p></div>
+        <div class="route-visual reveal" aria-label="Transit map animation"><svg viewBox="0 0 700 370"><path class="route faint" d="M50 285C160 310 173 60 313 127s155 224 337 84"/><path class="route main" d="M50 285C160 310 173 60 313 127s155 224 337 84"/><g class="stations"><circle cx="50" cy="285" r="7"/><circle cx="221" cy="105" r="7"/><circle cx="405" cy="230" r="7"/><circle cx="650" cy="211" r="7"/></g><circle class="traveler" r="9"><animateMotion dur="7s" repeatCount="indefinite" path="M50 285C160 310 173 60 313 127s155 224 337 84"/></circle></svg><div class="transport-key"><span><i></i>Mycelial Express</span><strong>04:18</strong><small>to Vitis Crown</small></div></div>
+      </div>
+      <div class="transport-modes reveal"><div><span>01</span><h3>Rootrail</h3><p>Long-distance magnetic pods</p></div><div><span>02</span><h3>Petal Skiffs</h3><p>Solar sails for wine seas</p></div><div><span>03</span><h3>Zephyr Lifts</h3><p>Warm-air city elevators</p></div></div>
+    </section>
+
+    <section class="chapter beliefs" id="beliefs" data-nav="Beliefs">
+      <div class="section-number">VIII · THE UNSEEN</div>
+      <div class="belief-layout">
+        <div class="cosmos-seal reveal" aria-hidden="true"><div class="seal-ring"><i></i><i></i><i></i><i></i><i></i><i></i><span>✦</span></div></div>
+        <div class="section-heading reveal"><p class="kicker">The faith of becoming</p><h2>Nothing ripens alone</h2><p>Dionysians honor the Ever-Vine—not as a deity, but as a living metaphor for interdependence. Death is called the Returning: matter enters the soil, memory enters the archive, and influence enters the community.</p><div class="tenet-list"><button data-tenet="root">Root <span>Remember where nourishment began.</span></button><button data-tenet="reach">Reach <span>Grow toward what you do not yet understand.</span></button><button data-tenet="return">Return <span>Give back more than you gathered.</span></button></div></div>
+      </div>
+    </section>
+
+    <section class="chapter resources" id="resources" data-nav="Resources">
+      <div class="section-number">IX · THE GIFTS</div>
+      <div class="section-heading reveal"><p class="kicker">A circular abundance</p><h2>Resources that renew themselves</h2><p>The planet’s wealth is measured by cycles kept intact. Export is allowed only when regeneration outpaces extraction by a seven-year margin.</p></div>
+      <div class="resource-grid">
+        <article class="resource-card reveal"><div class="resource-orb orb-a"></div><span>Bioluminescent</span><h3>Lumen Must</h3><p>Living vine sap stores daylight and powers low-energy illumination without heat.</p><meter min="0" max="100" value="88">88%</meter><small>88% annual regeneration</small></article>
+        <article class="resource-card reveal"><div class="resource-orb orb-b"></div><span>Piezoelectric</span><h3>Resonant Stone</h3><p>Violet crystal converts footfall, music, and transit vibration into usable current.</p><meter min="0" max="100" value="74">74%</meter><small>74% annual regeneration</small></article>
+        <article class="resource-card reveal"><div class="resource-orb orb-c"></div><span>Atmospheric</span><h3>Aureate Pollen</h3><p>Golden cloud particles filter radiation and enrich high-altitude agriculture.</p><meter min="0" max="100" value="96">96%</meter><small>96% annual regeneration</small></article>
+      </div>
+    </section>
+
+    <section class="chapter activities" id="activities" data-nav="Activities">
+      <div class="section-number">X · FIELD EXPERIENCES</div>
+      <div class="section-heading narrow reveal"><p class="kicker">Choose your passage</p><h2>The planet is participatory</h2><p>Visitors are guests, students, and temporary stewards. Every experience returns something useful to the place that hosts it.</p></div>
+      <div class="activity-list">
+        <article class="activity reveal"><span class="activity-time">DAWN · 03H</span><div class="activity-art art-one"><i></i></div><div><h3>Walk the Cloud Vineyards</h3><p>Cross suspended terraces while golden condensation is harvested by hand.</p><button class="text-button" data-toast="Cloud Vineyard passage added to your field log.">Add to field log</button></div></article>
+        <article class="activity reveal"><span class="activity-time">DUSK · 05H</span><div class="activity-art art-two"><i></i></div><div><h3>Sail the Amaranth Sea</h3><p>Navigate wine-colored currents beneath two setting suns on a petal skiff.</p><button class="text-button" data-toast="Amaranth Sea passage added to your field log.">Add to field log</button></div></article>
+        <article class="activity reveal"><span class="activity-time">NIGHT · 08H</span><div class="activity-art art-three"><i></i></div><div><h3>Attend the Moon Pressing</h3><p>Join a choral harvest where sound coaxes nocturnal fruit from the vine.</p><button class="text-button" data-toast="Moon Pressing passage added to your field log.">Add to field log</button></div></article>
+      </div>
+    </section>
+
+    <section class="chapter legends" id="legends" data-nav="Legends">
+      <div class="legend-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="section-number">XI · THE OLD STORIES</div>
+      <div class="legend-copy reveal"><p class="kicker">An oral constellation</p><h2>The First Vine</h2><p class="dropcap">Before the wine seas had tides, a traveler arrived carrying the last green seed from a world of ash. They planted it beneath an unfamiliar star and sang—not to make it grow, but so it would not be lonely.</p><p>The seed listened. Its roots traveled the planet, finding water beneath stone and memory beneath silence. Where each root surfaced, a people gathered. They called the traveler Dionysus—not a name, but a word meaning <em>one who brings the world back to itself.</em></p><button class="audio-button" id="story-button"><i></i><span>Hear the archive pulse</span></button></div>
+      <div class="final-mark reveal"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7c5 18 17 20 34 21-13 9-15 23-8 40-17-3-29 7-27 27-8-16-21-22-38-14 8-16 2-30-12-40 18 0 31-13 31-34Z"/><circle cx="50" cy="49" r="12"/></svg><span>THE ARCHIVE CONTINUES</span></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg><span>Dionysus</span></a><p>A fictional world atlas · Crafted among the stars</p><a href="#home">Return to orbit</a></footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
