@@ -23,9 +23,9 @@
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
     <nav id="primary-nav" aria-label="Planet atlas">
-      <a href="#home">Home</a><a href="#geography">Geography</a><a href="#climate">Climate</a><a href="#society">Society</a>
+      <a href="#home">Home</a><a href="#geography">Geography</a><a href="#climate">Weather</a><a href="#society">Society</a>
       <a href="#education">Education</a><a href="#government">Government</a><a href="#cuisine">Cuisine</a><a href="#transportation">Transportation</a>
-      <a href="#beliefs">Beliefs</a><a href="#resources">Resources</a><a href="#activities">Activities</a><a href="#legends">Legends</a>
+      <a href="#beliefs">Beliefs</a><a href="#resources">Resources</a><a href="#activities">Activities</a><a href="#creatures">Creatures</a><a href="#legends">Figures</a>
     </nav>
   </header>
 
@@ -56,7 +56,7 @@
 
     <section class="chapter geography" id="geography" data-nav="Geography">
       <div class="section-number">I · THE TERRAIN</div>
-      <div class="section-heading reveal"><p class="kicker">Cartography of abundance</p><h2>A geography that grows</h2><p>Dionysus is not mapped in borders, but in flavors. Its continents shift subtly as root systems carve aquifers, raise terraces, and bind volcanic soil into living provinces.</p></div>
+      <div class="section-heading reveal"><p class="kicker">Cartography of abundance</p><h2>Where the oceans are wine</h2><p>Dionysus is a world of enormous wine oceans—ruby along the sunlit shallows and deep violet beyond the continental shelf. Their colorful coastlines stain pale beaches rose and plum, while every continent rises through vineyard-clad hills toward mountain ranges shaped like giant clusters of grapes.</p></div>
       <div class="map-layout">
         <div class="world-map reveal" aria-label="Interactive map of Dionysus regions">
           <svg viewBox="0 0 760 470" role="img">
@@ -72,113 +72,127 @@
           <div class="map-compass">N</div>
         </div>
         <div class="region-panel reveal" aria-live="polite">
-          <span class="data-label">Selected region</span><h3 id="region-title">The Vitis Crown</h3><p id="region-copy">A northern wreath of terraced highlands where grape-shaped peaks gather warm cloudfall. Root bridges connect villages across violet ravines.</p>
-          <div class="stat-pair"><div><strong id="region-alt">4,280 m</strong><span>Highest terrace</span></div><div><strong id="region-feature">Gold loam</strong><span>Dominant soil</span></div></div>
+          <span class="data-label">Selected region</span><h3 id="region-title">The Vitis Crown</h3><p id="region-copy">Terraced vineyards climb this northern wreath of rolling hills step by careful step. Settlements perch above the crop line, leaving every sunny slope for cultivation and linking their presses, homes, and markets with narrow stone stairs.</p>
+          <div class="stat-pair"><div><strong id="region-alt">4,280 m</strong><span>Highest terrace</span></div><div><strong id="region-feature">Estate valleys</strong><span>Defining landscape</span></div></div>
           <div class="region-tabs" role="group" aria-label="Choose a region"><button class="active" data-region="vitis">Crown</button><button data-region="amaranth">Sea</button><button data-region="thyrsus">Range</button></div>
         </div>
       </div>
     </section>
 
-    <section class="chapter climate" id="climate" data-nav="Climate">
+    <section class="chapter climate" id="climate" data-nav="Weather">
       <div class="section-number">II · THE ATMOSPHERE</div>
-      <div class="section-heading narrow reveal"><p class="kicker">Four movements of the sky</p><h2>Climate in a glass</h2><p>Two suns and a slow axial tilt create four expressive seasons. The atmosphere turns each into a planetary vintage, recorded by scent, color, and pressure.</p></div>
+      <div class="section-heading narrow reveal"><p class="kicker">Forecasts for a living atmosphere</p><h2>Beautiful weather, strange weather</h2><p>The sky participates in every harvest. Three recurring phenomena can perfume an afternoon, halt a caravan, or decide an estate’s entire year. Dionysians read the air as carefully as other worlds read clocks.</p></div>
       <div class="season-dial reveal">
-        <div class="dial-core"><span id="season-glyph">✦</span><small>Current movement</small><strong id="season-title">The Golden Rise</strong><p id="season-copy">Warm auroras wake dormant vines; dawn rain tastes faintly of citrus mineral.</p></div>
-        <button class="season-node active" data-season="rise" style="--angle:0deg"><span>Golden Rise</span></button>
-        <button class="season-node" data-season="veil" style="--angle:90deg"><span>Velvet Veil</span></button>
-        <button class="season-node" data-season="feast" style="--angle:180deg"><span>Great Feast</span></button>
-        <button class="season-node" data-season="still" style="--angle:270deg"><span>Silver Still</span></button>
+        <div class="dial-core"><span id="season-glyph">✦</span><small>Atmospheric watch</small><strong id="season-title">Yeast Storms</strong><p id="season-copy">Airborne yeast towers into enormous clouds, turning the sky golden-brown and threatening exposed vines.</p></div>
+        <button class="season-node active" data-season="yeast" style="--angle:0deg"><span>Yeast Storms</span></button>
+        <button class="season-node" data-season="fog" style="--angle:120deg"><span>Fermentation Fog</span></button>
+        <button class="season-node" data-season="spore" style="--angle:240deg"><span>Spore Snow</span></button>
       </div>
-      <div class="climate-metrics reveal"><div><span>Day length</span><strong>29.4</strong><small>earth hours</small></div><div><span>Mean temperature</span><strong>19°</strong><small>celsius</small></div><div><span>Cloud composition</span><strong>Au</strong><small>golden pollen</small></div></div>
+      <div class="climate-metrics reveal"><div><span>Yeast Storm protocol</span><strong>Seal</strong><small>trellises &amp; breathing vents</small></div><div><span>Fog protocol</span><strong>Chime</strong><small>street bells guide travelers</small></div><div><span>Spore Snow protocol</span><strong>Sweep</strong><small>roofs before the thaw</small></div></div>
+      <p class="section-note reveal">When Yeast Storms approach, crews lash protective cloth over the vineyards and close the fine filters built into every home. Fermentation Fog settles as a dense, sweet-smelling purple mist during seasonal changes; visibility vanishes, so towns sound bronze guide-bells and paint doorways with luminous paste. Spore Snow falls more gently, coating vines and tiled roofs in pale fungal dust. Children delight in it, but growers sweep it quickly to prevent unwanted cultures from taking hold.</p>
     </section>
 
     <section class="chapter society" id="society" data-nav="Society">
       <div class="section-number">III · THE PEOPLE</div>
-      <div class="split-intro"><div class="section-heading reveal"><p class="kicker">Culture of the shared table</p><h2>No stranger leaves unnamed</h2></div><p class="lead reveal">Dionysians live in amphora-shaped cities clustered around communal gardens. Status is earned through stewardship: growing something well, teaching it freely, and leaving the soil richer.</p></div>
+      <div class="split-intro"><div class="section-heading reveal"><p class="kicker">Families, vows &amp; companions</p><h2>The estate is a family tree</h2></div><p class="lead reveal">Wealthy households are multigenerational vineyard estates: grandparents keep the oldest methods, adults direct cultivation and trade, and children learn the land by working beside them. Inheritance is less a transfer of property than a promise to preserve a living tradition.</p></div>
       <div class="culture-grid">
-        <article class="feature-card tall reveal"><div class="card-art masks" aria-hidden="true"><i></i><i></i></div><span class="data-label">The social heart</span><h3>Symposia Commons</h3><p>Every district maintains an open hall where meals, debates, music, and civic announcements share the same long table.</p></article>
-        <article class="feature-card reveal"><div class="card-icon">∞</div><span class="data-label">Coming of age</span><h3>The First Pressing</h3><p>At sixteen, each citizen cultivates a vine and presents its first fruit as a promise of public service.</p></article>
-        <article class="feature-card reveal"><div class="card-icon">◉</div><span class="data-label">Language</span><h3>Vintner’s Cant</h3><p>Meaning lives in rhythm as much as words; pauses indicate respect, invitation, or joyful disagreement.</p></article>
+        <article class="feature-card tall reveal"><div class="card-art masks" aria-hidden="true"><i></i><i></i></div><span class="data-label">Marriage custom</span><h3>Harvest Pact</h3><p>A Harvest Pact formally joins two people and merges two agricultural legacies. Families exchange soil from their oldest rows, graft a paired vine, and negotiate shared stewardship before the couple speaks their vows beneath the harvest moon.</p></article>
+        <article class="feature-card reveal"><div class="card-icon">✦</div><span class="data-label">Companion lantern</span><h3>Dusk Moths</h3><p>Gentle, docile moths drift through estate halls on glowing bioluminescent wings. Families keep them as affectionate companions and natural nighttime lanterns, providing sugared flowers in small wall gardens.</p></article>
+        <article class="feature-card reveal"><div class="card-icon">◉</div><span class="data-label">Vineyard guardian</span><h3>Truffle Hounds</h3><p>Short-legged, broad-nosed canines patrol each row with extraordinary senses of smell. Trained hounds detect rot, fungal infections, and spoiled harvests long before a person can see the damage.</p></article>
       </div>
     </section>
 
     <section class="chapter education" id="education" data-nav="Education">
       <div class="section-number">IV · THE ACADEMIES</div>
-      <div class="section-heading reveal"><p class="kicker">Knowledge cultivated</p><h2>Every lesson has roots</h2><p>Learning happens in garden observatories called Lyceums, where ecology, philosophy, engineering, and art are taught as one continuous craft.</p></div>
+      <div class="section-heading reveal"><p class="kicker">Debate, archive &amp; experiment</p><h2>Knowledge must breathe</h2><p>Education on Dionysus joins intellectual poise to agricultural science and inherited culture. A scholar is expected to defend an idea in public, recognize its historical roots, and prove that it can improve a working vineyard.</p></div>
       <div class="academy-track reveal">
         <div class="track-line"><span></span></div>
-        <button class="academy-step active" data-lesson="seed"><i>01</i><strong>Seed Years</strong><small>Ages 5–9</small></button>
-        <button class="academy-step" data-lesson="tend"><i>02</i><strong>Tending</strong><small>Ages 10–15</small></button>
-        <button class="academy-step" data-lesson="vintage"><i>03</i><strong>Vintage Path</strong><small>Ages 16–22</small></button>
-        <button class="academy-step" data-lesson="return"><i>04</i><strong>The Return</strong><small>Lifelong</small></button>
+        <button class="academy-step active" data-lesson="symposium"><i>01</i><strong>The Symposium Exam</strong><small>Public defense</small></button>
+        <button class="academy-step" data-lesson="cellar"><i>02</i><strong>Cellar Archives</strong><small>Memory vaults</small></button>
+        <button class="academy-step" data-lesson="alchemy"><i>03</i><strong>Alchemical Fermentation</strong><small>Advanced science</small></button>
+        <button class="academy-step" data-lesson="field"><i>04</i><strong>Field Practicum</strong><small>Applied tradition</small></button>
       </div>
-      <div class="lesson-detail reveal"><span id="lesson-mark">SEED / 01</span><h3 id="lesson-title">Wonder before answers</h3><p id="lesson-copy">Children learn through sensory walks, star stories, pattern games, and caring for a shared plot. Questions are recorded before solutions are offered.</p></div>
+      <div class="lesson-detail reveal"><span id="lesson-mark">SYMPOSIUM / 01</span><h3 id="lesson-title">A thesis served at table</h3><p id="lesson-copy">Instead of sitting a silent written examination, students attend a formal academic banquet, defend a thesis, debate professors, and demonstrate calm intellectual poise. Wine is ceremonial at adult gatherings; younger students participate fully with nonalcoholic vineyard beverages.</p></div>
     </section>
 
     <section class="chapter government" id="government" data-nav="Government">
-      <div class="section-number">V · THE CIVIC VINTAGE</div>
+      <div class="section-number">V · POWER &amp; COMMERCE</div>
       <div class="gov-layout">
-        <div class="section-heading reveal"><p class="kicker">Rule by three balances</p><h2>The Trivine Accord</h2><p>No law can pass from a single chamber. Knowledge, community, and ecology must each consent, ensuring every decision survives beyond its makers.</p><blockquote>“What cannot nourish the seventh harvest cannot govern the first.”</blockquote></div>
-        <div class="accord-diagram reveal" aria-label="Three chambers of Dionysian government">
-          <button class="accord-ring ring-one active" data-body="keepers"><span>Keepers<br><small>Memory</small></span></button>
-          <button class="accord-ring ring-two" data-body="voices"><span>Voices<br><small>People</small></span></button>
-          <button class="accord-ring ring-three" data-body="roots"><span>Roots<br><small>Ecology</small></span></button>
-          <div class="accord-center"><span id="accord-title">Keepers of Memory</span><small id="accord-copy">Historians test each proposal against precedent.</small></div>
+        <div class="section-heading reveal"><p class="kicker">An aristocracy in purple</p><h2>The Purple Ascendancy</h2><p>Purple signifies royal authority, vineyard ownership, and social prestige. Great estate families appoint the Ascendants who govern trade, land, and justice—an elegant order when viewed from a palace balcony, and a deeply unequal one from the dry frontier.</p><blockquote>On Dionysus, a color can be a crown, a title deed, and a locked gate.</blockquote></div>
+        <div class="accord-diagram reveal" aria-label="Three forces of the Purple Ascendancy">
+          <button class="accord-ring ring-one active" data-body="vintage"><span>Vintage<br><small>Calendar</small></span></button>
+          <button class="accord-ring ring-two" data-body="dry"><span>Dry-Landers<br><small>Exclusion</small></span></button>
+          <button class="accord-ring ring-three" data-body="coin"><span>Seed Coins<br><small>Commerce</small></span></button>
+          <div class="accord-center"><span id="accord-title">The Vintage Calendar</span><small id="accord-copy">Agriculture sets the rhythm of public power.</small></div>
         </div>
       </div>
+      <div class="civic-ledger reveal"><article><span>The Crush</span><p>The agricultural cycle determines civic life. Courts close for the annual harvest known as The Crush; by old treaty, even wars and trade embargoes are suspended until the last press falls silent.</p></article><article><span>The divided soil</span><p>Dry-Landers include citizens unable to tolerate alcohol and people stripped of vineyard rights. Many are pushed into harsh rocky regions unsuitable for agriculture, where they quarry stone and watch wealthy vineyard families turn land ownership into political voice.</p></article><article><span>Weight of value</span><p>Commerce moves in small, heavy coins cast from bronze around petrified grape seeds. Each irregular center preserves a genuine seed, making the currency difficult to counterfeit and impossible to forget in a pocket.</p></article></div>
     </section>
 
     <section class="chapter cuisine" id="cuisine" data-nav="Cuisine">
       <div class="section-number">VI · THE TABLE</div>
-      <div class="section-heading narrow reveal"><p class="kicker">Edible constellations</p><h2>A cuisine of light & shadow</h2><p>Meals balance sun-grown sweetness with cave-aged depth. Each plate is arranged as a small map of the season that produced it.</p></div>
+      <div class="section-heading narrow reveal"><p class="kicker">The long Mediterranean table</p><h2>A civilization served family-style</h2><p>Dionysian cuisine favors sun, salt, smoke, and patient aging. Communal meals settle arguments; vineyard feasts repay a season of shared labor; harvest banquets stretch from the first pressed grape until the lamps of the Dusk Moths dim at dawn.</p></div>
       <div class="menu-gallery">
-        <article class="dish-card reveal"><div class="dish dish-one" aria-hidden="true"><i></i><b></b><em></em></div><div><span>01 · Dawn course</span><h3>Helios Pearls</h3><p>Crystal grapes, saffron mist, toasted vine seed</p></div></article>
-        <article class="dish-card reveal"><div class="dish dish-two" aria-hidden="true"><i></i><b></b><em></em></div><div><span>02 · Field course</span><h3>Terrace Mosaic</h3><p>Ember root, purple grain, fermented leaf oil</p></div></article>
-        <article class="dish-card reveal"><div class="dish dish-three" aria-hidden="true"><i></i><b></b><em></em></div><div><span>03 · Night course</span><h3>Mooncellar Bloom</h3><p>Blue cave fruit, cream ash, nocturne honey</p></div></article>
+        <article class="dish-card reveal"><div class="dish dish-one" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Cellar board</span><h3>Aged &amp; Cultured</h3><p>Aged sheep’s milk cheeses resembling Manchego and Pecorino sit beside creamy herb-coated goat cheese, marinated olives, and thick slices of crusty sourdough bread.</p></div></article>
+        <article class="dish-card reveal"><div class="dish dish-two" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Vineyard spread</span><h3>Salt, Honey &amp; Flame</h3><p>Rustic flatbreads carry roasted almonds, walnuts, and pistachios, with honeycomb, fig jam, and whipped feta flooded with green olive oil for dipping.</p></div></article>
+        <article class="dish-card reveal"><div class="dish dish-three" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Ceremonial table</span><h3>The Braised Vintages</h3><p>Rich, slow-cooked festival dishes inspired by coq au vin and beef bourguignon arrive in black clay cauldrons, their sauces deepened with estate wine and winter herbs.</p></div></article>
       </div>
     </section>
 
     <section class="chapter transportation" id="transportation" data-nav="Transportation">
-      <div class="section-number">VII · THE LIVING WAYS</div>
+      <div class="section-number">VII · THE HARVEST ROADS</div>
       <div class="transport-layout">
-        <div class="section-heading reveal"><p class="kicker">Motion without scars</p><h2>Travel along the vine</h2><p>Magnetic pathways follow ancient root networks rather than cutting through them. Silent vehicles borrow energy from the planetary field and return it while braking.</p></div>
-        <div class="route-visual reveal" aria-label="Transit map animation"><svg viewBox="0 0 700 370"><path class="route faint" d="M50 285C160 310 173 60 313 127s155 224 337 84"/><path class="route main" d="M50 285C160 310 173 60 313 127s155 224 337 84"/><g class="stations"><circle cx="50" cy="285" r="7"/><circle cx="221" cy="105" r="7"/><circle cx="405" cy="230" r="7"/><circle cx="650" cy="211" r="7"/></g><circle class="traveler" r="9"><animateMotion dur="7s" repeatCount="indefinite" path="M50 285C160 310 173 60 313 127s155 224 337 84"/></circle></svg><div class="transport-key"><span><i></i>Mycelial Express</span><strong>04:18</strong><small>to Vitis Crown</small></div></div>
+        <div class="section-heading reveal"><p class="kicker">Oak giants in motion</p><h2>Barrel Rovers</h2><p>Large all-terrain vehicles shaped like enormous oak wine barrels climb where ordinary wheels would slide. Their ribbed rolling mechanisms grip steep terraces and pivot independently over stones, while an inner suspended cabin stays upright around cargo, workers, and precious fruit.</p></div>
+        <div class="route-visual rover-visual reveal" aria-label="Barrel Rover crossing terraced hills"><div class="rover"><span class="rover-wheel"></span><span class="rover-cabin"></span><i></i><i></i><i></i></div><div class="terraces"></div><div class="transport-key"><span><i></i>Harvest convoy</span><strong>CR-08</strong><small>upper terraces</small></div></div>
       </div>
-      <div class="transport-modes reveal"><div><span>01</span><h3>Rootrail</h3><p>Long-distance magnetic pods</p></div><div><span>02</span><h3>Petal Skiffs</h3><p>Solar sails for wine seas</p></div><div><span>03</span><h3>Zephyr Lifts</h3><p>Warm-air city elevators</p></div></div>
+      <div class="transport-modes reveal"><div><span>Construction</span><h3>Whispering Oak Shell</h3><p>Layered staves flex under impact while bronze hoops hold the body tight.</p></div><div><span>Purpose</span><h3>Terrace Hauling</h3><p>Rovers carry pickers, tools, and grape crates without crushing narrow paths.</p></div><div><span>Harvest meaning</span><h3>The Crush Convoys</h3><p>At harvest, decorated rovers roll in processions whose bells announce the first fruit.</p></div></div>
     </section>
 
     <section class="chapter beliefs" id="beliefs" data-nav="Beliefs">
       <div class="section-number">VIII · THE UNSEEN</div>
       <div class="belief-layout">
         <div class="cosmos-seal reveal" aria-hidden="true"><div class="seal-ring"><i></i><i></i><i></i><i></i><i></i><i></i><span>✦</span></div></div>
-        <div class="section-heading reveal"><p class="kicker">The faith of becoming</p><h2>Nothing ripens alone</h2><p>Dionysians honor the Ever-Vine—not as a deity, but as a living metaphor for interdependence. Death is called the Returning: matter enters the soil, memory enters the archive, and influence enters the community.</p><div class="tenet-list"><button data-tenet="root">Root <span>Remember where nourishment began.</span></button><button data-tenet="reach">Reach <span>Grow toward what you do not yet understand.</span></button><button data-tenet="return">Return <span>Give back more than you gathered.</span></button></div></div>
+        <div class="section-heading reveal"><p class="kicker">The Sacred Seasons</p><h2>Life follows the vine</h2><p>Dionysian spirituality moves through five agricultural acts. Homes, temples, and civic halls are built around circular courtyards whose openings track these rites; festivals and daily manners likewise teach that growth requires both joyful labor and deliberate restraint.</p><div class="tenet-list"><button data-tenet="planting">Planting <span>Renewal and hope; doors are garlanded with fresh shoots.</span></button><button data-tenet="pruning">Pruning <span>Sacrifice and discipline; citizens set aside habits that hinder growth.</span></button><button data-tenet="crushing">Crushing <span>Cooperation and abundance, celebrated through shared labor.</span></button><button data-tenet="fermentation">Fermentation in winter <span>Silence, patience, and reflection in lamp-lit cellars.</span></button><button data-tenet="uncorking">Uncorking in spring <span>Celebration, music, and renewal spill into every street.</span></button></div></div>
       </div>
     </section>
 
     <section class="chapter resources" id="resources" data-nav="Resources">
       <div class="section-number">IX · THE GIFTS</div>
-      <div class="section-heading reveal"><p class="kicker">A circular abundance</p><h2>Resources that renew themselves</h2><p>The planet’s wealth is measured by cycles kept intact. Export is allowed only when regeneration outpaces extraction by a seven-year margin.</p></div>
-      <div class="resource-grid">
-        <article class="resource-card reveal"><div class="resource-orb orb-a"></div><span>Bioluminescent</span><h3>Lumen Must</h3><p>Living vine sap stores daylight and powers low-energy illumination without heat.</p><meter min="0" max="100" value="88">88%</meter><small>88% annual regeneration</small></article>
-        <article class="resource-card reveal"><div class="resource-orb orb-b"></div><span>Piezoelectric</span><h3>Resonant Stone</h3><p>Violet crystal converts footfall, music, and transit vibration into usable current.</p><meter min="0" max="100" value="74">74%</meter><small>74% annual regeneration</small></article>
-        <article class="resource-card reveal"><div class="resource-orb orb-c"></div><span>Atmospheric</span><h3>Aureate Pollen</h3><p>Golden cloud particles filter radiation and enrich high-altitude agriculture.</p><meter min="0" max="100" value="96">96%</meter><small>96% annual regeneration</small></article>
+      <div class="section-heading reveal"><p class="kicker">Forest craft &amp; buried sunlight</p><h2>Two resources built a world</h2><p>Dionysus prizes materials that cooperate with time. One tells cellar masters when to open a barrel; the other turns daytime radiance into a shield against frost.</p></div>
+      <div class="resource-grid two-up">
+        <article class="resource-card reveal"><div class="resource-orb orb-oak"></div><span>Northern aromatic timber</span><h3>Whispering Oak</h3><p>This dense wood is crafted into the planet’s finest aging barrels. As a vintage reaches peak maturity, the staves naturally produce a soft humming sound—part acoustic phenomenon, part treasured cellar omen. Northern forest charters make the oak economically powerful, ritually important, and strictly replanted.</p><strong class="resource-fact">Listen for: a low, steady chord</strong></article>
+        <article class="resource-card reveal"><div class="resource-orb orb-quartz"></div><span>Solar mineral</span><h3>Sun-Crushed Quartz</h3><p>Golden crystals beneath vineyard soils absorb solar energy by day and release warmth at night. Embedded under terraces, roads, and walls, they protect crops from freezing temperatures and provide gentle domestic heat—making quartz seams both technological infrastructure and coveted estate wealth.</p><strong class="resource-fact">Thermal cycle: dusk to first light</strong></article>
       </div>
     </section>
 
     <section class="chapter activities" id="activities" data-nav="Activities">
       <div class="section-number">X · FIELD EXPERIENCES</div>
-      <div class="section-heading narrow reveal"><p class="kicker">Choose your passage</p><h2>The planet is participatory</h2><p>Visitors are guests, students, and temporary stewards. Every experience returns something useful to the place that hosts it.</p></div>
+      <div class="section-heading narrow reveal"><p class="kicker">Rhythm below, fragrance above</p><h2>Join the celebration</h2><p>Entertainment on Dionysus is rarely passive. Visitors are invited to step into the harvest’s rhythm on the ground—or float above it through an atmosphere perfumed by the world below.</p></div>
       <div class="activity-list">
-        <article class="activity reveal"><span class="activity-time">DAWN · 03H</span><div class="activity-art art-one"><i></i></div><div><h3>Walk the Cloud Vineyards</h3><p>Cross suspended terraces while golden condensation is harvested by hand.</p><button class="text-button" data-toast="Cloud Vineyard passage added to your field log.">Add to field log</button></div></article>
-        <article class="activity reveal"><span class="activity-time">DUSK · 05H</span><div class="activity-art art-two"><i></i></div><div><h3>Sail the Amaranth Sea</h3><p>Navigate wine-colored currents beneath two setting suns on a petal skiff.</p><button class="text-button" data-toast="Amaranth Sea passage added to your field log.">Add to field log</button></div></article>
-        <article class="activity reveal"><span class="activity-time">NIGHT · 08H</span><div class="activity-art art-three"><i></i></div><div><h3>Attend the Moon Pressing</h3><p>Join a choral harvest where sound coaxes nocturnal fruit from the vine.</p><button class="text-button" data-toast="Moon Pressing passage added to your field log.">Add to field log</button></div></article>
+        <article class="activity reveal"><span class="activity-time">THE CRUSH · ALL DAY</span><div class="activity-art art-stomp"><i></i></div><div><h3>The Great Stomp</h3><p>Once a year, stadium-sized vats open across the entire planet. Thousands crush grapes in coordinated steps while musicians build faster rhythms from drums, pipes, and barrel hoops. Colored sashes identify neighborhoods; the last team still in time leads the closing procession. The festival celebrates cooperation, rhythm, and the ancient work of harvest.</p><button class="text-button" data-toast="The Great Stomp added to your field log.">Add to field log</button></div></article>
+        <article class="activity reveal"><span class="activity-time">GOLDEN HOUR · 04H</span><div class="activity-art art-cloud"><i></i></div><div><h3>Cloud-Tasting</h3><p>Hot-air balloons rise over the vineyards in silent flotillas. Guides invite travelers to sample fragrant atmospheric vapors—fig near the valleys, toasted spice above the terraces, wildflower over the northern forest—without ever touching the wine oceans below. Flights end with a traditional toast as the balloons descend.</p><button class="text-button" data-toast="Cloud-Tasting added to your field log.">Add to field log</button></div></article>
       </div>
     </section>
 
-    <section class="chapter legends" id="legends" data-nav="Legends">
+    <section class="chapter creatures" id="creatures" data-nav="Creatures">
+      <div class="section-number">XI · CREATURE FIELD GUIDE</div>
+      <div class="section-heading reveal"><p class="kicker">Four companions of the vine</p><h2>Famous creatures</h2><p>In Dionysian folklore, a healthy vineyard is never truly quiet. Wings stir above the flowers, trained noses test the soil, and tiny guardians curl around the barrels below.</p></div>
+      <div class="creature-grid">
+        <article class="creature-card reveal"><div class="creature-sigil wyrm">ϟ</div><span>Cellar guardian</span><h3>Cellar Wyrms</h3><p>Friendly, ferret-sized dragons inhabit underground aging caves. They eat wood-boring pests, sleep coiled around warm barrel hoops, and fiercely protect the barrels they choose. Cellar masters leave ceramic heat-stones beside the oldest vintages to encourage a wyrm to nest there.</p><small>Traveler tip: offer a toasted walnut, never touch the chosen barrel.</small></article>
+        <article class="creature-card reveal"><div class="creature-sigil nectar">✣</div><span>Nocturnal pollinator</span><h3>Nectar Moths</h3><p>Enormous velvet-winged moths pollinate night-blooming grapevines. Each wingbeat releases shimmering, sweet-smelling dust, turning midnight vineyards into drifting constellations.</p><small>Look for: silver-gold pollen on moonlit leaves.</small></article>
+        <article class="creature-card reveal"><div class="creature-sigil dusk">✦</div><span>Domestic companion</span><h3>Dusk Moths</h3><p>Docile and palm-sized, Dusk Moths glow with bioluminescent wings. They follow familiar voices through the house and serve as living lanterns during evening meals.</p><small>Favorite treat: sugared night-bloom petals.</small></article>
+        <article class="creature-card reveal"><div class="creature-sigil hound">●</div><span>Vineyard working animal</span><h3>Truffle Hounds</h3><p>These short-legged, broad-nosed canines can smell rot, fungal infections, and spoiled fruit beneath layers of soil and leaf. A skilled pair can survey an estate before breakfast.</p><small>Known for: serious work and spectacular snoring.</small></article>
+      </div>
+    </section>
+
+    <section class="chapter legends" id="legends" data-nav="Figures">
       <div class="legend-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="section-number">XI · THE OLD STORIES</div>
-      <div class="legend-copy reveal"><p class="kicker">An oral constellation</p><h2>The First Vine</h2><p class="dropcap">Before the wine seas had tides, a traveler arrived carrying the last green seed from a world of ash. They planted it beneath an unfamiliar star and sang—not to make it grow, but so it would not be lonely.</p><p>The seed listened. Its roots traveled the planet, finding water beneath stone and memory beneath silence. Where each root surfaced, a people gathered. They called the traveler Dionysus—not a name, but a word meaning <em>one who brings the world back to itself.</em></p><button class="audio-button" id="story-button"><i></i><span>Hear the archive pulse</span></button></div>
+      <div class="section-number">XII · HISTORICAL &amp; CULTURAL FIGURES</div>
+      <div class="legend-copy figure-intro reveal"><p class="kicker">Two people who can change a vintage</p><h2>Maestro &amp; critic</h2><p>One shapes wine with music. The other can reshape an entire market with the smallest movement of her face. Together, they embody Dionysus’s reverence for sensory judgment—and its fear of public opinion.</p></div>
+      <div class="figure-grid">
+        <article class="figure-card reveal"><div class="portrait maestro" aria-hidden="true"><i></i><span></span></div><div><span class="data-label">Composer of the resonant vintage</span><h3>Maestro Merlot</h3><p>Born above a cooper’s workshop, Maestro Merlot learned pitch from the hum of Whispering Oak. He became a celebrated composer by building enormous glass harmonicas, each bowl filled with a different vintage. Players circle the instrument, drawing wet fingers along crystal rims until an entire cellar seems to sing.</p><p>Audiences insist his music subtly influences the flavors of nearby wine: bright modes sharpen citrus notes, while low chords deepen smoke and plum. Estates now commission private “finishing concerts” before important uncorkings.</p><small><strong>Trivia:</strong> Merlot travels with exactly forty-nine tuned glasses and refuses to perform during Fermentation Fog, claiming the mist “holds a note too long.”</small><button class="audio-button" id="story-button"><i></i><span>Hear a cellar tone</span></button></div></article>
+        <article class="figure-card reveal"><div class="portrait swift" aria-hidden="true"><i></i><span></span></div><div><span class="data-label">The galaxy’s most feared wine critic</span><h3>Sommela Swift</h3><p>Sommela Swift began as a cellar archivist, able to identify a year from the mineral trace on a cork. Her reviews became so influential that a single raised eyebrow can collapse a vineyard’s stock value overnight. Merchants watch her face before they read her words.</p><p>Swift’s cultural power is controversial: vineyard heirs court her approval, while Dry-Lander writers criticize the idea that one palate can decide thousands of livelihoods. She answers by publishing blind tastings and exposing estates that disguise weak harvests with prestige.</p><small><strong>Trivia:</strong> Her highest praise—“I would remember this”—has appeared only three times. She carries her own plain bronze cup and never accepts a jeweled one.</small></div></article>
+      </div>
       <div class="final-mark reveal"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7c5 18 17 20 34 21-13 9-15 23-8 40-17-3-29 7-27 27-8-16-21-22-38-14 8-16 2-30-12-40 18 0 31-13 31-34Z"/><circle cx="50" cy="49" r="12"/></svg><span>THE ARCHIVE CONTINUES</span></div>
     </section>
   </main>

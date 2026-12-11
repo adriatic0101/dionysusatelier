@@ -92,9 +92,9 @@ sizeStars();
 paintStars();
 
 const regionData = {
-  vitis: { title: 'The Vitis Crown', copy: 'A northern wreath of terraced highlands where grape-shaped peaks gather warm cloudfall. Root bridges connect villages across violet ravines.', alt: '4,280 m', feature: 'Gold loam' },
-  amaranth: { title: 'The Amaranth Sea', copy: 'A mineral-rich ocean whose crimson currents are cultivated like fields. Floating kelp vineyards migrate with the twin moons.', alt: '−9,100 m', feature: 'Wine brine' },
-  thyrsus: { title: 'The Thyrsus Range', copy: 'A young volcanic spine wrapped in silver forest. Resonant caverns beneath the peaks power cities with the vibration of wind.', alt: '6,730 m', feature: 'Violet basalt' }
+  vitis: { title: 'The Vitis Crown', copy: 'Terraced vineyards climb this northern wreath of rolling hills step by careful step. Settlements perch above the crop line, leaving every sunny slope for cultivation and linking presses, homes, and markets with narrow stone stairs.', alt: '4,280 m', feature: 'Estate valleys' },
+  amaranth: { title: 'The Amaranth Sea', copy: 'This enormous ocean shifts from ruby red along colorful coasts to deep violet in open water. Port cities are built on high stone quays, where salt-wine tides shape cuisine, trade, and the calendar of every coastal family.', alt: '−9,100 m', feature: 'Ruby coast' },
+  thyrsus: { title: 'The Thyrsus Range', copy: 'Mountains rise like a toppled cluster of giant grapes, their round summits separated by fertile valleys. The most prestigious estates occupy the sheltered floors, where rich soil and reflected warmth produce legendary harvests.', alt: '6,730 m', feature: 'Grape peaks' }
 };
 $$('[data-region]').forEach(control => control.addEventListener('click', () => {
   const id = control.dataset.region;
@@ -107,10 +107,9 @@ $$('[data-region]').forEach(control => control.addEventListener('click', () => {
 }));
 
 const seasons = {
-  rise: ['✦', 'The Golden Rise', 'Warm auroras wake dormant vines; dawn rain tastes faintly of citrus mineral.'],
-  veil: ['◐', 'The Velvet Veil', 'Purple cloud belts soften both suns, drawing perfume and color into the fruit.'],
-  feast: ['●', 'The Great Feast', 'Warm nights and bright tides begin the harvest; every city opens its communal table.'],
-  still: ['❋', 'The Silver Still', 'Frost traces the terraces in starlike lace while roots exchange nutrients underground.']
+  yeast: ['✦', 'Yeast Storms', 'Enormous airborne yeast clouds sweep across the vineyards, turning the sky golden-brown, clogging machinery, and disrupting exposed agriculture.'],
+  fog: ['◐', 'Fermentation Fog', 'Dense, sweet-smelling purple mist fills the valleys during seasonal changes. Bells and luminous door paint guide people through near-zero visibility.'],
+  spore: ['❋', 'Spore Snow', 'Delicate pale fungal spores fall like snow and coat vineyards, roofs, and streets. Beautiful at dawn, they must be swept away before unwanted cultures bloom.']
 };
 $$('.season-node').forEach(button => button.addEventListener('click', () => {
   $$('.season-node').forEach(el => el.classList.remove('active'));
@@ -122,10 +121,10 @@ $$('.season-node').forEach(button => button.addEventListener('click', () => {
 }));
 
 const lessons = {
-  seed: ['SEED / 01', 'Wonder before answers', 'Children learn through sensory walks, star stories, pattern games, and caring for a shared plot. Questions are recorded before solutions are offered.'],
-  tend: ['TEND / 02', 'Practice through stewardship', 'Learners rotate through kitchens, laboratories, orchestras, and water gardens. Every concept is applied to a living system.'],
-  vintage: ['VINTAGE / 03', 'Choose a contribution', 'Students apprentice across three disciplines and complete a public work judged by its usefulness, beauty, and seven-year impact.'],
-  return: ['RETURN / 04', 'Teach what transformed you', 'Citizens return to a Lyceum every seventh year to exchange new knowledge and mentor the next growing cohort.']
+  symposium: ['SYMPOSIUM / 01', 'A thesis served at table', 'Instead of sitting a silent written examination, students attend a formal academic banquet, defend a thesis, debate professors, and demonstrate calm intellectual poise. Wine is ceremonial at adult gatherings; younger students participate fully with nonalcoholic vineyard beverages.'],
+  cellar: ['ARCHIVES / 02', 'History stored beside its vintage', 'Historical and scientific records rest in underground, climate-controlled Cellar Archives beside rare vintages. Scholars study an era through its documents and artifacts, then examine the bottles produced under the same weather, laws, and anxieties.'],
+  alchemy: ['ALCHEMY / 03', 'Fermentation as future technology', 'Alchemical Fermentation combines chemistry, biology, preservation, and sustainable technology. Students use native plants and fermentation-related processes to develop useful materials, energy sources, and medicinal compounds.'],
+  field: ['PRACTICUM / 04', 'Knowledge returned to the land', 'Students join an estate, archive, or Dry-Lander settlement and solve a real cultivation or preservation problem. Tradition earns respect, but evidence decides whether an idea survives.']
 };
 $$('.academy-step').forEach((button, index) => button.addEventListener('click', () => {
   $$('.academy-step').forEach(el => el.classList.remove('active'));
@@ -138,9 +137,9 @@ $$('.academy-step').forEach((button, index) => button.addEventListener('click', 
 }));
 
 const accord = {
-  keepers: ['Keepers of Memory', 'Historians test each proposal against precedent.'],
-  voices: ['Assembly of Voices', 'Citizens deliberate through local and planetary councils.'],
-  roots: ['Council of Roots', 'Ecologists represent watersheds, species, and future harvests.']
+  vintage: ['The Vintage Calendar', 'Agriculture sets the rhythm of public power.'],
+  dry: ['The Dry-Landers', 'Rocky exile exposes the Ascendancy’s inequality.'],
+  coin: ['Bronze Seed Coins', 'Heavy currency carries a petrified grape seed.']
 };
 $$('.accord-ring').forEach(button => button.addEventListener('click', () => {
   $$('.accord-ring').forEach(el => el.classList.remove('active'));
