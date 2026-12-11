@@ -5,6 +5,7 @@ const header = $('#site-header');
 const progress = $('.reading-progress span');
 const menuButton = $('.menu-toggle');
 const nav = $('#primary-nav');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') === 'true';
@@ -22,6 +23,11 @@ function updateScrollUI() {
   const max = document.documentElement.scrollHeight - innerHeight;
   header.classList.toggle('scrolled', top > 24);
   progress.style.width = `${max ? (top / max) * 100 : 0}%`;
+  if (!reducedMotion) {
+    const heroProgress = Math.min(1, top / Math.max(innerHeight, 1));
+    $('.planet-wrap').style.transform = `translate3d(0, ${heroProgress * 72}px, ${heroProgress * -55}px) rotate(${heroProgress * 4}deg)`;
+    $('.hero-copy').style.transform = `translate3d(0, ${heroProgress * 34}px, 0)`;
+  }
 }
 addEventListener('scroll', updateScrollUI, { passive: true });
 updateScrollUI();
@@ -50,7 +56,6 @@ const canvas = $('#starfield');
 const ctx = canvas.getContext('2d');
 let stars = [];
 let pointer = { x: 0, y: 0 };
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function sizeStars() {
   const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -75,7 +80,7 @@ function paintStars(time = 0) {
   stars.forEach(star => {
     const twinkle = reducedMotion ? 1 : .76 + Math.sin(time * .001 + star.phase) * .24;
     const x = star.x + pointer.x * star.depth * 9;
-    const y = star.y + pointer.y * star.depth * 6;
+    const y = (star.y + time * .002 * star.depth) % innerHeight + pointer.y * star.depth * 6;
     ctx.beginPath();
     ctx.fillStyle = `rgba(247,233,206,${star.a * twinkle})`;
     ctx.arc(x, y, star.r, 0, Math.PI * 2);
@@ -90,6 +95,31 @@ addEventListener('pointermove', event => {
 }, { passive: true });
 sizeStars();
 paintStars();
+
+const panorama = $('.panorama');
+if (panorama && !reducedMotion) {
+  panorama.addEventListener('pointermove', event => {
+    const rect = panorama.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    $('.pano-mountains', panorama).style.transform = `translate3d(${x * -14}px, ${y * -8}px, 0)`;
+    $('.pano-vines', panorama).style.transform = `translate3d(${x * -25}px, ${y * -11}px, 0)`;
+    $('.pano-estate', panorama).style.transform = `translate3d(${x * -32}px, ${y * -15}px, 0)`;
+  });
+  panorama.addEventListener('pointerleave', () => {
+    $$('.pano-mountains, .pano-vines, .pano-estate', panorama).forEach(el => { el.style.transform = ''; });
+  });
+}
+
+$$('.feature-card').forEach(card => {
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  const toggle = () => card.classList.toggle('active');
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
+  });
+});
 
 const regionData = {
   vitis: { title: 'The Vitis Crown', copy: 'Terraced vineyards climb this northern wreath of rolling hills step by careful step. Settlements perch above the crop line, leaving every sunny slope for cultivation and linking presses, homes, and markets with narrow stone stairs.', alt: '4,280 m', feature: 'Estate valleys' },
@@ -111,14 +141,35 @@ const seasons = {
   fog: ['◐', 'Fermentation Fog', 'Dense, sweet-smelling purple mist fills the valleys during seasonal changes. Bells and luminous door paint guide people through near-zero visibility.'],
   spore: ['❋', 'Spore Snow', 'Delicate pale fungal spores fall like snow and coat vineyards, roofs, and streets. Beautiful at dawn, they must be swept away before unwanted cultures bloom.']
 };
-$$('.season-node').forEach(button => button.addEventListener('click', () => {
-  $$('.season-node').forEach(el => el.classList.remove('active'));
-  button.classList.add('active');
-  const [glyph, title, copy] = seasons[button.dataset.season];
-  $('#season-glyph').textContent = glyph;
-  $('#season-title').textContent = title;
-  $('#season-copy').textContent = copy;
+$$('.weather-card').forEach(button => button.addEventListener('click', () => {
+  const paused = button.classList.toggle('paused');
+  $$('.weather-card').forEach(el => el.classList.toggle('active', el === button));
+  button.querySelector('u').textContent = paused ? 'Touch to resume the atmosphere' : {
+    yeast: 'Touch to calm the storm', fog: 'Touch to still the mist', spore: 'Touch to pause the fall'
+  }[button.dataset.season];
 }));
+
+const sacredSeasons = {
+  planting: ['❧', 'Planting', 'Renewal and hope'],
+  pruning: ['✂', 'Pruning', 'Sacrifice and discipline'],
+  crushing: ['●', 'Crushing', 'Cooperation and abundance'],
+  fermentation: ['◐', 'Fermentation', 'Silence, patience, and reflection'],
+  uncorking: ['✦', 'Uncorking', 'Celebration, music, and renewal']
+};
+function selectSacredSeason(id) {
+  const [symbol, title, meaning] = sacredSeasons[id];
+  $('#sacred-symbol').textContent = symbol;
+  $('#sacred-title').textContent = title;
+  $('#sacred-meaning').textContent = meaning;
+  $$('.sacred-stage').forEach(el => el.classList.toggle('active', el.dataset.sacred === id));
+}
+$$('.sacred-stage').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.sacred)));
+$$('.tenet-list button').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.tenet)));
+
+const oakOrb = $('.orb-oak');
+if (oakOrb) {
+  for (let i = 0; i < 4; i += 1) oakOrb.append(document.createElement('i'));
+}
 
 const lessons = {
   symposium: ['SYMPOSIUM / 01', 'A thesis served at table', 'Instead of sitting a silent written examination, students attend a formal academic banquet, defend a thesis, debate professors, and demonstrate calm intellectual poise. Wine is ceremonial at adult gatherings; younger students participate fully with nonalcoholic vineyard beverages.'],

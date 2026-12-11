@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="immersive.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
       <div class="orbit orbit-two" aria-hidden="true"></div>
       <div class="planet-wrap" aria-label="Illustration of planet Dionysus">
         <div class="planet">
-          <div class="planet-light"></div><div class="continent c-one"></div><div class="continent c-two"></div>
+          <div class="planet-light"></div><div class="planet-rotation" aria-hidden="true"><span></span><span></span><span></span></div><div class="continent c-one"></div><div class="continent c-two"></div>
           <div class="mountains"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
         </div>
@@ -58,18 +59,10 @@
       <div class="section-number">I · THE TERRAIN</div>
       <div class="section-heading reveal"><p class="kicker">Cartography of abundance</p><h2>Where the oceans are wine</h2><p>Dionysus is a world of enormous wine oceans—ruby along the sunlit shallows and deep violet beyond the continental shelf. Their colorful coastlines stain pale beaches rose and plum, while every continent rises through vineyard-clad hills toward mountain ranges shaped like giant clusters of grapes.</p></div>
       <div class="map-layout">
-        <div class="world-map reveal" aria-label="Interactive map of Dionysus regions">
-          <svg viewBox="0 0 760 470" role="img">
-            <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <path class="map-orbit" d="M70 235c60-180 560-220 635 10C660 440 110 460 70 235Z"/>
-            <path class="land active" data-region="vitis" d="M102 181c33-69 113-110 187-81 33 13 49 39 84 37 39-2 73-41 113-27 45 16 28 62 57 86 35 30 95 13 111 59 13 37-22 73-57 85-37 13-75 1-111 15-45 18-72 65-125 56-50-8-72-55-109-83-44-33-111-25-143-72-16-23-18-50-7-75Z"/>
-            <path class="inland" d="M214 171c30-31 79-35 115-10 17 12 28 33 48 37 31 6 57-31 88-22 24 7 38 37 29 60-11 29-46 32-69 48-31 23-47 70-88 72-35 1-54-35-81-52-24-15-61-17-70-45-9-29 8-64 28-88Z"/>
-            <path class="river" d="M165 205c67-3 78 68 143 63 66-5 76-68 142-70 51-2 72 43 137 38"/>
-            <g class="map-pin active" data-region="vitis" transform="translate(237 183)"><circle r="9"/><circle r="3"/><text x="15" y="5">VITIS CROWN</text></g>
-            <g class="map-pin" data-region="amaranth" transform="translate(465 195)"><circle r="9"/><circle r="3"/><text x="15" y="5">AMARANTH SEA</text></g>
-            <g class="map-pin" data-region="thyrsus" transform="translate(360 326)"><circle r="9"/><circle r="3"/><text x="15" y="5">THYRSUS RANGE</text></g>
-          </svg>
-          <div class="map-compass">N</div>
+        <div class="world-map panorama reveal" aria-label="Interactive panoramic landscape of Dionysus">
+          <div class="pano-sky"><i></i><i></i></div><div class="pano-mountains"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pano-vines"><i></i><i></i><i></i><i></i><i></i></div><div class="pano-ocean"></div><div class="pano-estate"><i></i><i></i><i></i></div>
+          <button class="landmark landmark-crown active" data-region="vitis"><i></i><span>Vitis Crown</span></button><button class="landmark landmark-sea" data-region="amaranth"><i></i><span>Amaranth Sea</span></button><button class="landmark landmark-range" data-region="thyrsus"><i></i><span>Thyrsus Range</span></button>
+          <div class="map-compass">N</div><div class="pano-caption">Tap a beacon to travel across the panorama</div>
         </div>
         <div class="region-panel reveal" aria-live="polite">
           <span class="data-label">Selected region</span><h3 id="region-title">The Vitis Crown</h3><p id="region-copy">Terraced vineyards climb this northern wreath of rolling hills step by careful step. Settlements perch above the crop line, leaving every sunny slope for cultivation and linking their presses, homes, and markets with narrow stone stairs.</p>
@@ -82,11 +75,10 @@
     <section class="chapter climate" id="climate" data-nav="Weather">
       <div class="section-number">II · THE ATMOSPHERE</div>
       <div class="section-heading narrow reveal"><p class="kicker">Forecasts for a living atmosphere</p><h2>Beautiful weather, strange weather</h2><p>The sky participates in every harvest. Three recurring phenomena can perfume an afternoon, halt a caravan, or decide an estate’s entire year. Dionysians read the air as carefully as other worlds read clocks.</p></div>
-      <div class="season-dial reveal">
-        <div class="dial-core"><span id="season-glyph">✦</span><small>Atmospheric watch</small><strong id="season-title">Yeast Storms</strong><p id="season-copy">Airborne yeast towers into enormous clouds, turning the sky golden-brown and threatening exposed vines.</p></div>
-        <button class="season-node active" data-season="yeast" style="--angle:0deg"><span>Yeast Storms</span></button>
-        <button class="season-node" data-season="fog" style="--angle:120deg"><span>Fermentation Fog</span></button>
-        <button class="season-node" data-season="spore" style="--angle:240deg"><span>Spore Snow</span></button>
+      <div class="weather-gallery reveal">
+        <button class="weather-card yeast-weather active" data-season="yeast"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Golden turbulence</small><strong>Yeast Storms</strong><em>Swirling airborne yeast turns daylight amber and blankets exposed vines.</em><u>Touch to calm the storm</u></span></button>
+        <button class="weather-card fog-weather" data-season="fog"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Valley phenomenon</small><strong>Fermentation Fog</strong><em>Sweet purple mist drifts between villages until only luminous door marks remain.</em><u>Touch to still the mist</u></span></button>
+        <button class="weather-card snow-weather" data-season="spore"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Pale fall</small><strong>Spore Snow</strong><em>White and lavender spores settle softly over rooftops and dormant rows.</em><u>Touch to pause the fall</u></span></button>
       </div>
       <div class="climate-metrics reveal"><div><span>Yeast Storm protocol</span><strong>Seal</strong><small>trellises &amp; breathing vents</small></div><div><span>Fog protocol</span><strong>Chime</strong><small>street bells guide travelers</small></div><div><span>Spore Snow protocol</span><strong>Sweep</strong><small>roofs before the thaw</small></div></div>
       <p class="section-note reveal">When Yeast Storms approach, crews lash protective cloth over the vineyards and close the fine filters built into every home. Fermentation Fog settles as a dense, sweet-smelling purple mist during seasonal changes; visibility vanishes, so towns sound bronze guide-bells and paint doorways with luminous paste. Spore Snow falls more gently, coating vines and tiled roofs in pale fungal dust. Children delight in it, but growers sweep it quickly to prevent unwanted cultures from taking hold.</p>
@@ -95,6 +87,7 @@
     <section class="chapter society" id="society" data-nav="Society">
       <div class="section-number">III · THE PEOPLE</div>
       <div class="split-intro"><div class="section-heading reveal"><p class="kicker">Families, vows &amp; companions</p><h2>The estate is a family tree</h2></div><p class="lead reveal">Wealthy households are multigenerational vineyard estates: grandparents keep the oldest methods, adults direct cultivation and trade, and children learn the land by working beside them. Inheritance is less a transfer of property than a promise to preserve a living tradition.</p></div>
+      <div class="estate-scene reveal" aria-label="A multigenerational Dionysian vineyard estate at dusk"><div class="estate-sun"></div><div class="estate-hills"></div><div class="estate-villa"><i></i><i></i><i></i><i></i></div><div class="estate-family"><i></i><i></i><i></i><i></i></div><div class="hound-illustration"><i></i><span></span></div><div class="moth-swarm"><i></i><i></i><i></i><i></i><i></i></div><span class="scene-label">The Marcellan Estate · four generations under one roof</span></div>
       <div class="culture-grid">
         <article class="feature-card tall reveal"><div class="card-art masks" aria-hidden="true"><i></i><i></i></div><span class="data-label">Marriage custom</span><h3>Harvest Pact</h3><p>A Harvest Pact formally joins two people and merges two agricultural legacies. Families exchange soil from their oldest rows, graft a paired vine, and negotiate shared stewardship before the couple speaks their vows beneath the harvest moon.</p></article>
         <article class="feature-card reveal"><div class="card-icon">✦</div><span class="data-label">Companion lantern</span><h3>Dusk Moths</h3><p>Gentle, docile moths drift through estate halls on glowing bioluminescent wings. Families keep them as affectionate companions and natural nighttime lanterns, providing sugared flowers in small wall gardens.</p></article>
@@ -105,6 +98,7 @@
     <section class="chapter education" id="education" data-nav="Education">
       <div class="section-number">IV · THE ACADEMIES</div>
       <div class="section-heading reveal"><p class="kicker">Debate, archive &amp; experiment</p><h2>Knowledge must breathe</h2><p>Education on Dionysus joins intellectual poise to agricultural science and inherited culture. A scholar is expected to defend an idea in public, recognize its historical roots, and prove that it can improve a working vineyard.</p></div>
+      <div class="education-scenes reveal"><div class="edu-scene archive-scene"><div class="archive-arches"><i></i><i></i><i></i></div><div class="archive-barrels"><i></i><i></i><i></i><i></i></div><span><strong>Cellar Archives</strong><small>Climate-kept memory beneath the city</small></span></div><div class="edu-scene symposium-scene"><div class="banquet-table"><i></i><i></i><i></i><i></i><i></i></div><span><strong>The Symposium Exam</strong><small>Scholarship defended by candlelight</small></span></div><div class="edu-scene alchemy-scene"><div class="glassware"><i></i><i></i><i></i></div><span><strong>Alchemical Fermentation</strong><small>Living chemistry in violet glass</small></span></div></div>
       <div class="academy-track reveal">
         <div class="track-line"><span></span></div>
         <button class="academy-step active" data-lesson="symposium"><i>01</i><strong>The Symposium Exam</strong><small>Public defense</small></button>
@@ -126,6 +120,7 @@
           <div class="accord-center"><span id="accord-title">The Vintage Calendar</span><small id="accord-copy">Agriculture sets the rhythm of public power.</small></div>
         </div>
       </div>
+      <div class="government-showcase reveal"><div class="ascendancy-emblem" aria-label="Emblem of the Purple Ascendancy"><span>Α</span><i></i><i></i><i></i><strong>PURPLE ASCENDANCY</strong></div><div class="seed-coin" aria-label="Bronze coin containing a petrified grape seed"><i></i><span>PETRIFIED SEED · XVII</span></div><div class="divided-land" aria-label="Contrast between wealthy vineyard estates and rocky Dry-Lander settlements"><div class="rich-land"><i></i><span>Vineyard provinces</span></div><div class="dry-land"><i></i><span>Dry-Lander frontier</span></div></div></div>
       <div class="civic-ledger reveal"><article><span>The Crush</span><p>The agricultural cycle determines civic life. Courts close for the annual harvest known as The Crush; by old treaty, even wars and trade embargoes are suspended until the last press falls silent.</p></article><article><span>The divided soil</span><p>Dry-Landers include citizens unable to tolerate alcohol and people stripped of vineyard rights. Many are pushed into harsh rocky regions unsuitable for agriculture, where they quarry stone and watch wealthy vineyard families turn land ownership into political voice.</p></article><article><span>Weight of value</span><p>Commerce moves in small, heavy coins cast from bronze around petrified grape seeds. Each irregular center preserves a genuine seed, making the currency difficult to counterfeit and impossible to forget in a pocket.</p></article></div>
     </section>
 
@@ -151,7 +146,7 @@
     <section class="chapter beliefs" id="beliefs" data-nav="Beliefs">
       <div class="section-number">VIII · THE UNSEEN</div>
       <div class="belief-layout">
-        <div class="cosmos-seal reveal" aria-hidden="true"><div class="seal-ring"><i></i><i></i><i></i><i></i><i></i><i></i><span>✦</span></div></div>
+        <div class="sacred-calendar reveal" aria-label="Interactive calendar of the Sacred Seasons"><div class="calendar-center"><span id="sacred-symbol">❧</span><strong id="sacred-title">Planting</strong><small id="sacred-meaning">Renewal and hope</small></div><button class="sacred-stage active" data-sacred="planting" style="--a:0deg"><i>❧</i><span>Planting</span></button><button class="sacred-stage" data-sacred="pruning" style="--a:72deg"><i>✂</i><span>Pruning</span></button><button class="sacred-stage" data-sacred="crushing" style="--a:144deg"><i>●</i><span>Crushing</span></button><button class="sacred-stage" data-sacred="fermentation" style="--a:216deg"><i>◐</i><span>Fermentation</span></button><button class="sacred-stage" data-sacred="uncorking" style="--a:288deg"><i>✦</i><span>Uncorking</span></button></div>
         <div class="section-heading reveal"><p class="kicker">The Sacred Seasons</p><h2>Life follows the vine</h2><p>Dionysian spirituality moves through five agricultural acts. Homes, temples, and civic halls are built around circular courtyards whose openings track these rites; festivals and daily manners likewise teach that growth requires both joyful labor and deliberate restraint.</p><div class="tenet-list"><button data-tenet="planting">Planting <span>Renewal and hope; doors are garlanded with fresh shoots.</span></button><button data-tenet="pruning">Pruning <span>Sacrifice and discipline; citizens set aside habits that hinder growth.</span></button><button data-tenet="crushing">Crushing <span>Cooperation and abundance, celebrated through shared labor.</span></button><button data-tenet="fermentation">Fermentation in winter <span>Silence, patience, and reflection in lamp-lit cellars.</span></button><button data-tenet="uncorking">Uncorking in spring <span>Celebration, music, and renewal spill into every street.</span></button></div></div>
       </div>
     </section>
