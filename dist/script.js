@@ -7,16 +7,24 @@ const menuButton = $('.menu-toggle');
 const nav = $('#primary-nav');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('nav-open', open);
+}
+
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!open));
-  nav.classList.toggle('open', !open);
+  setMenu(!open);
 });
 
 $$('#primary-nav a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
+  setMenu(false);
 }));
+addEventListener('resize', () => {
+  if (innerWidth > 1080) setMenu(false);
+});
 
 function updateScrollUI() {
   const top = window.scrollY;
@@ -208,10 +216,16 @@ function selectSacredSeason(id) {
     el.classList.toggle('active', active);
     el.setAttribute('aria-pressed', String(active));
   });
+  $$('[data-tenet]').forEach(el => {
+    const active = el.dataset.tenet === id;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }
 $$('.sacred-stage').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.sacred)));
 $$('.sacred-stage').forEach(el => el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 $$('.tenet-list button').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.tenet)));
+$$('[data-tenet]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tenet === 'planting')));
 
 const oakOrb = $('.orb-oak');
 if (oakOrb) {
@@ -225,14 +239,18 @@ const lessons = {
   field: ['PRACTICUM / 04', 'Knowledge returned to the land', 'Students join an estate, archive, or Dry-Lander settlement and solve a real cultivation or preservation problem. Tradition earns respect, but evidence decides whether an idea survives.']
 };
 $$('.academy-step').forEach((button, index) => button.addEventListener('click', () => {
-  $$('.academy-step').forEach(el => el.classList.remove('active'));
-  button.classList.add('active');
+  $$('.academy-step').forEach(el => {
+    const active = el === button;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
   $('.track-line span').style.width = `${10 + index * 30}%`;
   const [mark, title, copy] = lessons[button.dataset.lesson];
   $('#lesson-mark').textContent = mark;
   $('#lesson-title').textContent = title;
   $('#lesson-copy').textContent = copy;
 }));
+$$('.academy-step').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
 
 const accord = {
   vintage: ['The Vintage Calendar', 'Agriculture sets the rhythm of public power.'],
@@ -240,12 +258,16 @@ const accord = {
   coin: ['Bronze Seed Coins', 'Heavy currency carries a petrified grape seed.']
 };
 $$('.accord-ring').forEach(button => button.addEventListener('click', () => {
-  $$('.accord-ring').forEach(el => el.classList.remove('active'));
-  button.classList.add('active');
+  $$('.accord-ring').forEach(el => {
+    const active = el === button;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
   const [title, copy] = accord[button.dataset.body];
   $('#accord-title').textContent = title;
   $('#accord-copy').textContent = copy;
 }));
+$$('.accord-ring').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
 
 const symposiumResponses = {
   tradition: 'Your strongest point is that generations of land stewardship create rare practical knowledge. Your weakness is assuming expertise automatically creates a right to rule; address citizens whose work sustains the planet without owning vines.',
@@ -462,6 +484,7 @@ function speakTourStep() {
     setTourStatus('Narration muted');
     return;
   }
+  stopArchivePulse();
   tourSynth.cancel();
   tourUtterance = new SpeechSynthesisUtterance(tourSteps[tourIndex].script);
   if (tourVoice) tourUtterance.voice = tourVoice;
@@ -563,10 +586,16 @@ if (!tourSpeechAvailable) {
   });
 }
 addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !tourPanel.hidden) closeTour();
+  if (event.key !== 'Escape') return;
+  if (!tourPanel.hidden) closeTour();
+  else if (menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuButton.focus();
+  }
 });
 addEventListener('pagehide', () => {
   if (tourSpeechAvailable) tourSynth.cancel();
+  stopArchivePulse();
 });
 
 const toast = $('.toast');
@@ -582,12 +611,32 @@ $$('[data-toast]').forEach(button => button.addEventListener('click', () => {
 let audioContext;
 let pulseTimer;
 const storyButton = $('#story-button');
-storyButton.addEventListener('click', () => {
-  const playing = storyButton.classList.toggle('playing');
-  storyButton.querySelector('span').textContent = playing ? 'Archive pulse playing' : 'Hear the archive pulse';
+const AudioEngine = window.AudioContext || window.webkitAudioContext;
+storyButton.setAttribute('aria-pressed', 'false');
+if (!AudioEngine) {
+  storyButton.disabled = true;
+  storyButton.title = 'Web Audio is not available on this device';
+}
+
+function stopArchivePulse() {
   clearInterval(pulseTimer);
-  if (!playing) return;
-  audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+  storyButton.classList.remove('playing');
+  storyButton.setAttribute('aria-pressed', 'false');
+  storyButton.querySelector('span').textContent = 'Hear a cellar tone';
+}
+
+storyButton.addEventListener('click', () => {
+  if (!AudioEngine) return;
+  if (storyButton.classList.contains('playing')) {
+    stopArchivePulse();
+    return;
+  }
+  cancelTourSpeech('Narration stopped for cellar tone');
+  tourAudioMode = false;
+  storyButton.classList.add('playing');
+  storyButton.setAttribute('aria-pressed', 'true');
+  storyButton.querySelector('span').textContent = 'Archive pulse playing';
+  audioContext ||= new AudioEngine();
   const chime = () => {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
