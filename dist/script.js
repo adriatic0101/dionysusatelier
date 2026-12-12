@@ -114,7 +114,11 @@ if (panorama && !reducedMotion) {
 $$('.feature-card').forEach(card => {
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
-  const toggle = () => card.classList.toggle('active');
+  card.setAttribute('aria-pressed', 'false');
+  const toggle = () => {
+    const active = card.classList.toggle('active');
+    card.setAttribute('aria-pressed', String(active));
+  };
   card.addEventListener('click', toggle);
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
@@ -133,8 +137,13 @@ $$('[data-region]').forEach(control => control.addEventListener('click', () => {
   $('#region-copy').textContent = data.copy;
   $('#region-alt').textContent = data.alt;
   $('#region-feature').textContent = data.feature;
-  $$('[data-region]').forEach(el => el.classList.toggle('active', el.dataset.region === id));
+  $$('[data-region]').forEach(el => {
+    const active = el.dataset.region === id;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }));
+$$('[data-region]').forEach(el => el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 
 const seasons = {
   yeast: ['✦', 'Yeast Storms', 'Enormous airborne yeast clouds sweep across the vineyards, turning the sky golden-brown, clogging machinery, and disrupting exposed agriculture.'],
@@ -143,11 +152,16 @@ const seasons = {
 };
 $$('.weather-card').forEach(button => button.addEventListener('click', () => {
   const paused = button.classList.toggle('paused');
-  $$('.weather-card').forEach(el => el.classList.toggle('active', el === button));
+  $$('.weather-card').forEach(el => {
+    const active = el === button;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
   button.querySelector('u').textContent = paused ? 'Touch to resume the atmosphere' : {
     yeast: 'Touch to calm the storm', fog: 'Touch to still the mist', spore: 'Touch to pause the fall'
   }[button.dataset.season];
 }));
+$$('.weather-card').forEach(el => el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 
 const sacredSeasons = {
   planting: ['❧', 'Planting', 'Renewal and hope'],
@@ -161,9 +175,14 @@ function selectSacredSeason(id) {
   $('#sacred-symbol').textContent = symbol;
   $('#sacred-title').textContent = title;
   $('#sacred-meaning').textContent = meaning;
-  $$('.sacred-stage').forEach(el => el.classList.toggle('active', el.dataset.sacred === id));
+  $$('.sacred-stage').forEach(el => {
+    const active = el.dataset.sacred === id;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }
 $$('.sacred-stage').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.sacred)));
+$$('.sacred-stage').forEach(el => el.setAttribute('aria-pressed', String(el.classList.contains('active'))));
 $$('.tenet-list button').forEach(button => button.addEventListener('click', () => selectSacredSeason(button.dataset.tenet)));
 
 const oakOrb = $('.orb-oak');
