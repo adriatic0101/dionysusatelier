@@ -6,7 +6,7 @@ An immersive, responsive planetary encyclopedia and travel experience for the fi
 
 ## Features
 
-- Twelve complete worldbuilding chapters, from geography through historical figures
+- A cinematic portal homepage and twelve dedicated worldbuilding destinations
 - Animated planet, starfield, panoramic map, weather simulator, and Sacred Seasons calendar
 - Interactive bestiary, biographies, Symposium Exam, and custom travel itineraries
 - Optional 12-stop narrated tour using the browser Web Speech API
@@ -18,11 +18,24 @@ An immersive, responsive planetary encyclopedia and travel experience for the fi
 
 ```text
 dist/
-  index.html          Website entry point
+  index.html          Planetary portal homepage
+  geography/          Geography and interactive map page
+  weather/            Weather simulator page
+  society/            Family, estate, and pets page
+  education/          Academies and Symposium Exam page
+  government/         Government and economy page
+  cuisine/            Food and cuisine page
+  transportation/     Barrel Rover page
+  beliefs/            Sacred Seasons page
+  resources/          Natural resources page
+  activities/         Festivals and travel planner page
+  creatures/          Interactive bestiary page
+  legends/            Historical figures page
   styles.css          Core layout and visual system
   immersive.css       Illustrated scenes and atmospheric animation
   interactions.css    Interactive tools, responsive polish, and tour UI
-  script.js           All browser-local interactions
+  multipage.css       Portal, shared navigation, and destination-page styling
+  site.js             Shared, page-aware browser interactions
 .github/workflows/
   deploy.yml          GitHub Pages deployment workflow
 ```
@@ -37,7 +50,7 @@ From the repository root:
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080/ in a browser. No package installation is required. Opening `dist/index.html` directly also works, although a local server more closely matches GitHub Pages.
+Open http://localhost:8080/ in a browser. No package installation is required. Use a local server so directory routes such as `/geography/` behave exactly as they do on GitHub Pages.
 
 ## Publish with GitHub Pages
 
@@ -55,4 +68,4 @@ The published URL is:
 https://adriatic0101.github.io/dionysusatelier/
 ```
 
-If a deployment fails, check the workflow log first. It verifies the static entry point, all required stylesheets, and JavaScript syntax before uploading the Pages artifact.
+If a deployment fails, check the workflow log first. It verifies the homepage, all twelve route entry points, required stylesheets, project-relative paths, and JavaScript syntax before uploading the Pages artifact.

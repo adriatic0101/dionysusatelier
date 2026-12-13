@@ -1,39 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!doctype html><html lang="en" data-page="home"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160D19">
   <meta name="description" content="Explore Dionysus, a living world of wine-dark seas, golden cloud belts, and vineyard civilizations.">
-  <title>Dionysus — The Living Vintage</title>
+  <title>Home | Dionysus — The Living Vintage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="immersive.css">
   <link rel="stylesheet" href="interactions.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to planetary atlas</a>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="reading-progress" aria-hidden="true"><span></span></div>
-
-  <header class="site-header" id="site-header">
-    <a class="brand" href="#home" aria-label="Dionysus home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-4-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg>
-      <span>Dionysus</span>
-    </a>
+  <link rel="stylesheet" href="multipage.css">
+  <script src="site.js" defer></script>
+</head><body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to planetary atlas</a><div class="noise" aria-hidden="true"></div><div class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header multipage-header" id="site-header">
+    <a class="brand" href="" aria-label="Dionysus home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-4-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg><span>Dionysus</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
-    <nav id="primary-nav" aria-label="Planet atlas">
-      <a href="#home">Home</a><a href="#geography">Geography</a><a href="#climate">Weather</a><a href="#society">Society</a>
-      <a href="#education">Education</a><a href="#government">Government</a><a href="#cuisine">Cuisine</a><a href="#transportation">Transportation</a>
-      <a href="#beliefs">Beliefs</a><a href="#resources">Resources</a><a href="#activities">Activities</a><a href="#creatures">Creatures</a><a href="#legends">Figures</a>
+    <nav id="primary-nav" aria-label="Planetary destinations">
+      <a class="nav-home active" href="" aria-current="page">Home</a>
+      <div class="explore-menu">
+        <button class="explore-toggle" type="button" aria-expanded="false" aria-controls="explore-panel">Explore <span aria-hidden="true">⌄</span></button>
+        <div class="explore-panel" id="explore-panel"><a href="geography/"><span>Geography & Landscape</span><small>Cartography of abundance</small></a><a href="weather/"><span>Weather & Natural Disasters</span><small>A living atmosphere</small></a><a href="society/"><span>Family Structure & Pets</span><small>Life on the estates</small></a><a href="education/"><span>Education</span><small>Knowledge must breathe</small></a><a href="government/"><span>Government & Economy</span><small>Power in purple</small></a><a href="cuisine/"><span>Food & Cuisine</span><small>The long table</small></a><a href="transportation/"><span>Transportation</span><small>Across the terraces</small></a><a href="beliefs/"><span>Belief System</span><small>The Sacred Seasons</small></a><a href="resources/"><span>Important Resources</span><small>Gifts of forest and stone</small></a><a href="activities/"><span>Activities & Entertainment</span><small>Enter the celebration</small></a><a href="creatures/"><span>Famous Creatures</span><small>A bestiary of the vine</small></a><a href="legends/"><span>Famous Figures & History</span><small>Lives that shaped a world</small></a></div>
+      </div>
+      <button class="nav-tour" type="button" data-start-tour>Guided Tour</button>
     </nav>
   </header>
-
-  <main id="main-content">
-    <section class="hero" id="home" data-nav="Home">
+  <main id="main-content"><section class="hero" id="home" data-nav="Home">
       <canvas id="starfield" aria-hidden="true"></canvas>
       <div class="orbit orbit-one" aria-hidden="true"></div>
       <div class="orbit orbit-two" aria-hidden="true"></div>
@@ -48,193 +41,68 @@
       </div>
       <div class="hero-copy">
         <div class="eyebrow"><span></span> Planetary archive · Vintage 4821</div>
-        <h1>Dionysus</h1>
+        <h1>Dionysus <span>— The Living Vintage.</span></h1>
         <p class="hero-subtitle">A World Where Every Season Tells a Story</p>
         <p class="hero-intro">Across wine-dark oceans, living vineyards contour the land. Here, the vine is compass and calendar—shaping geography, culture, government, education, and the rituals of everyday life.</p>
-        <a class="primary-button" href="#geography"><span>Explore the planet</span><i aria-hidden="true"></i></a>
+        <a class="primary-button" href="#destinations"><span>Explore Dionysus</span><i aria-hidden="true"></i></a>
       </div>
       <div class="coordinates" aria-hidden="true"><span>α 17h 42m 09s</span><span>δ −08° 31′</span></div>
       <div class="scroll-mark" aria-hidden="true"><span>Descend</span><i></i></div>
     </section>
-
-    <section class="chapter geography" id="geography" data-nav="Geography">
-      <div class="section-number">I · THE TERRAIN</div>
-      <div class="section-heading reveal"><p class="kicker">Cartography of abundance</p><h2>Where the oceans are wine</h2><p>Dionysus is a world of enormous wine oceans—ruby along the sunlit shallows and deep violet beyond the continental shelf. Their colorful coastlines stain pale beaches rose and plum, while every continent rises through vineyard-clad hills toward mountain ranges shaped like giant clusters of grapes.</p></div>
-      <div class="map-layout">
-        <div class="world-map panorama reveal" role="group" aria-label="Interactive map of Dionysus showing wine oceans, grape mountains, vineyard estates, northern forests, Dry-Lander territories, quartz deposits, and festival settlements">
-          <div class="pano-sky"><i></i><i></i></div><div class="pano-mountains"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pano-vines"><i></i><i></i><i></i><i></i><i></i></div><div class="pano-ocean"></div><div class="pano-estate"><i></i><i></i><i></i></div><div class="pano-forest" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pano-drylands" aria-hidden="true"><i></i><i></i></div><div class="pano-quartz" aria-hidden="true"><i></i><i></i><i></i></div>
-          <button class="landmark landmark-crown active" data-region="vitis"><i></i><span>Vitis Crown</span></button><button class="landmark landmark-sea" data-region="amaranth"><i></i><span>Amaranth Sea</span></button><button class="landmark landmark-range" data-region="thyrsus"><i></i><span>Thyrsus Range</span></button><button class="landmark landmark-forest" data-region="oak"><i></i><span>Oak Forest</span></button><button class="landmark landmark-dry" data-region="drylands"><i></i><span>Dry-Lands</span></button><button class="landmark landmark-quartz" data-region="quartz"><i></i><span>Quartz Seam</span></button><button class="landmark landmark-festival" data-region="revel"><i></i><span>Revel Square</span></button>
-          <div class="map-compass">N</div><div class="pano-caption">Tap a beacon to travel across the panorama</div>
-        </div>
-        <div class="region-panel reveal" aria-live="polite">
-          <span class="data-label">Selected region</span><h3 id="region-title">The Vitis Crown</h3><p id="region-copy">Terraced vineyards climb this northern wreath of rolling hills step by careful step. Settlements perch above the crop line, leaving every sunny slope for cultivation and linking their presses, homes, and markets with narrow stone stairs.</p>
-          <div class="stat-pair"><div><strong id="region-alt">4,280 m</strong><span>Highest terrace</span></div><div><strong id="region-feature">Estate valleys</strong><span>Defining landscape</span></div></div>
-          <div class="region-tabs" role="group" aria-label="Choose a region"><button class="active" data-region="vitis">Estates</button><button data-region="amaranth">Ocean</button><button data-region="thyrsus">Mountains</button><button data-region="oak">Forest</button><button data-region="drylands">Dry-Lands</button><button data-region="quartz">Quartz</button><button data-region="revel">Festival</button></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter climate" id="climate" data-nav="Weather">
-      <div class="section-number">II · THE ATMOSPHERE</div>
-      <div class="section-heading narrow reveal"><p class="kicker">Forecasts for a living atmosphere</p><h2>Beautiful weather, strange weather</h2><p>The sky participates in every harvest. Three recurring phenomena can perfume an afternoon, halt a caravan, or decide an estate’s entire year. Dionysians read the air as carefully as other worlds read clocks.</p></div>
-      <div class="weather-simulator reveal">
-        <div class="simulator-controls" role="group" aria-label="Select planetary weather"><button class="active" data-weather="clear">Clear Skies</button><button data-weather="yeast">Yeast Storm</button><button data-weather="fog">Fermentation Fog</button><button data-weather="spore">Spore Snow</button></div>
-        <div class="weather-viewport clear" id="weather-viewport" aria-hidden="true"><div class="weather-particles"></div><div class="weather-horizon"></div></div>
-        <div class="weather-readout" aria-live="polite"><span id="weather-code">ATMOSPHERE · CLEAR</span><h3 id="weather-title">Clear Skies</h3><p id="weather-description">A calm violet sky reveals the golden cloud belts above the terraces. Travel and harvest work proceed without restriction.</p></div>
-      </div>
-      <div class="weather-gallery reveal">
-        <button class="weather-card yeast-weather" data-season="yeast"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Golden turbulence</small><strong>Yeast Storms</strong><em>Swirling airborne yeast turns daylight amber and blankets exposed vines.</em><u>Load in simulator</u></span></button>
-        <button class="weather-card fog-weather" data-season="fog"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Valley phenomenon</small><strong>Fermentation Fog</strong><em>Sweet purple mist drifts between villages until only luminous door marks remain.</em><u>Load in simulator</u></span></button>
-        <button class="weather-card snow-weather" data-season="spore"><span class="weather-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="weather-copy"><small>Pale fall</small><strong>Spore Snow</strong><em>White and lavender spores settle softly over rooftops and dormant rows.</em><u>Load in simulator</u></span></button>
-      </div>
-      <div class="climate-metrics reveal"><div><span>Yeast Storm protocol</span><strong>Seal</strong><small>trellises &amp; breathing vents</small></div><div><span>Fog protocol</span><strong>Chime</strong><small>street bells guide travelers</small></div><div><span>Spore Snow protocol</span><strong>Sweep</strong><small>roofs before the thaw</small></div></div>
-      <p class="section-note reveal">When Yeast Storms approach, crews lash protective cloth over the vineyards and close the fine filters built into every home. Fermentation Fog settles as a dense, sweet-smelling purple mist during seasonal changes; visibility vanishes, so towns sound bronze guide-bells and paint doorways with luminous paste. Spore Snow falls more gently, coating vines and tiled roofs in pale fungal dust. Children delight in it, but growers sweep it quickly to prevent unwanted cultures from taking hold.</p>
-    </section>
-
-    <section class="chapter society" id="society" data-nav="Society">
-      <div class="section-number">III · THE PEOPLE</div>
-      <div class="split-intro"><div class="section-heading reveal"><p class="kicker">Families, vows &amp; companions</p><h2>The estate is a family tree</h2></div><p class="lead reveal">Wealthy households are multigenerational vineyard estates: grandparents keep the oldest methods, adults direct cultivation and trade, and children learn the land by working beside them. Inheritance is less a transfer of property than a promise to preserve a living tradition.</p></div>
-      <div class="estate-scene reveal" role="img" aria-label="Illustration of four generations at a vineyard estate at dusk, with a Truffle Hound and glowing Dusk Moths"><div class="estate-sun"></div><div class="estate-hills"></div><div class="estate-villa"><i></i><i></i><i></i><i></i></div><div class="estate-family"><i></i><i></i><i></i><i></i></div><div class="hound-illustration"><i></i><span></span></div><div class="moth-swarm"><i></i><i></i><i></i><i></i><i></i></div><span class="scene-label">The Marcellan Estate · four generations under one roof</span></div>
-      <div class="culture-grid">
-        <article class="feature-card tall reveal"><div class="card-art masks" aria-hidden="true"><i></i><i></i></div><span class="data-label">Marriage custom</span><h3>Harvest Pact</h3><p>A Harvest Pact formally joins two people and merges two agricultural legacies. Families exchange soil from their oldest rows, graft a paired vine, and negotiate shared stewardship before the couple speaks their vows beneath the harvest moon.</p></article>
-        <article class="feature-card reveal"><div class="card-icon">✦</div><span class="data-label">Companion lantern</span><h3>Dusk Moths</h3><p>Gentle, docile moths drift through estate halls on glowing bioluminescent wings. Families keep them as affectionate companions and natural nighttime lanterns, providing sugared flowers in small wall gardens.</p></article>
-        <article class="feature-card reveal"><div class="card-icon">◉</div><span class="data-label">Vineyard guardian</span><h3>Truffle Hounds</h3><p>Short-legged, broad-nosed canines patrol each row with extraordinary senses of smell. Trained hounds detect rot, fungal infections, and spoiled harvests long before a person can see the damage.</p></article>
-      </div>
-    </section>
-
-    <section class="chapter education" id="education" data-nav="Education">
-      <div class="section-number">IV · THE ACADEMIES</div>
-      <div class="section-heading reveal"><p class="kicker">Debate, archive &amp; experiment</p><h2>Knowledge must breathe</h2><p>Education on Dionysus joins intellectual poise to agricultural science and inherited culture. A scholar is expected to defend an idea in public, recognize its historical roots, and prove that it can improve a working vineyard.</p></div>
-      <div class="education-scenes reveal"><div class="edu-scene archive-scene"><div class="archive-arches"><i></i><i></i><i></i></div><div class="archive-barrels"><i></i><i></i><i></i><i></i></div><span><strong>Cellar Archives</strong><small>Climate-kept memory beneath the city</small></span></div><div class="edu-scene symposium-scene"><div class="banquet-table"><i></i><i></i><i></i><i></i><i></i></div><span><strong>The Symposium Exam</strong><small>Scholarship defended by candlelight</small></span></div><div class="edu-scene alchemy-scene"><div class="glassware"><i></i><i></i><i></i></div><span><strong>Alchemical Fermentation</strong><small>Living chemistry in violet glass</small></span></div></div>
-      <div class="academy-track reveal">
-        <div class="track-line"><span></span></div>
-        <button class="academy-step active" data-lesson="symposium"><i>01</i><strong>The Symposium Exam</strong><small>Public defense</small></button>
-        <button class="academy-step" data-lesson="cellar"><i>02</i><strong>Cellar Archives</strong><small>Memory vaults</small></button>
-        <button class="academy-step" data-lesson="alchemy"><i>03</i><strong>Alchemical Fermentation</strong><small>Advanced science</small></button>
-        <button class="academy-step" data-lesson="field"><i>04</i><strong>Field Practicum</strong><small>Applied tradition</small></button>
-      </div>
-      <div class="lesson-detail reveal"><span id="lesson-mark">SYMPOSIUM / 01</span><h3 id="lesson-title">A thesis served at table</h3><p id="lesson-copy">Instead of sitting a silent written examination, students attend a formal academic banquet, defend a thesis, debate professors, and demonstrate calm intellectual poise. Wine is ceremonial at adult gatherings; younger students participate fully with nonalcoholic vineyard beverages.</p></div>
-      <div class="symposium-demo reveal">
-        <div class="exam-heading"><span>LIVE SYMPOSIUM · QUESTION 07</span><h3>Should vineyard ownership determine political authority?</h3><p>Choose the argument you would defend before the academy table. Professor Lysandra will evaluate its strongest insight and its hidden weakness.</p></div>
-        <div class="argument-list" role="group" aria-label="Choose a Symposium Exam argument"><button data-argument="tradition"><strong>Defend tradition</strong><span>Long stewardship creates expertise and civic responsibility.</span></button><button data-argument="reform"><strong>Argue for reform</strong><span>Political voice should belong equally to vineyard and Dry-Lander citizens.</span></button><button data-argument="balance"><strong>Build a compromise</strong><span>Keep agricultural councils but add elected regional assemblies.</span></button></div>
-        <div class="professor-response" id="professor-response" aria-live="polite"><span>Professor Lysandra</span><p>Select an argument. A strong defense must acknowledge what its own position costs.</p></div>
-      </div>
-    </section>
-
-    <section class="chapter government" id="government" data-nav="Government">
-      <div class="section-number">V · POWER &amp; COMMERCE</div>
-      <div class="gov-layout">
-        <div class="section-heading reveal"><p class="kicker">An aristocracy in purple</p><h2>The Purple Ascendancy</h2><p>Purple signifies royal authority, vineyard ownership, and social prestige. Great estate families appoint the Ascendants who govern trade, land, and justice—an elegant order when viewed from a palace balcony, and a deeply unequal one from the dry frontier.</p><blockquote>On Dionysus, a color can be a crown, a title deed, and a locked gate.</blockquote></div>
-        <div class="accord-diagram reveal" aria-label="Three forces of the Purple Ascendancy">
-          <button class="accord-ring ring-one active" data-body="vintage"><span>Vintage<br><small>Calendar</small></span></button>
-          <button class="accord-ring ring-two" data-body="dry"><span>Dry-Landers<br><small>Exclusion</small></span></button>
-          <button class="accord-ring ring-three" data-body="coin"><span>Seed Coins<br><small>Commerce</small></span></button>
-          <div class="accord-center"><span id="accord-title">The Vintage Calendar</span><small id="accord-copy">Agriculture sets the rhythm of public power.</small></div>
-        </div>
-      </div>
-      <div class="government-showcase reveal"><div class="ascendancy-emblem" role="img" aria-label="Royal purple and gold emblem of the Purple Ascendancy"><span>Α</span><i></i><i></i><i></i><strong>PURPLE ASCENDANCY</strong></div><div class="seed-coin" role="img" aria-label="Heavy bronze currency containing a petrified grape seed"><i></i><span>PETRIFIED SEED · XVII</span></div><div class="divided-land" role="img" aria-label="Illustration contrasting wealthy vineyard provinces with rocky Dry-Lander settlements"><div class="rich-land"><i></i><span>Vineyard provinces</span></div><div class="dry-land"><i></i><span>Dry-Lander frontier</span></div></div></div>
-      <div class="civic-ledger reveal"><article><span>The Crush</span><p>The agricultural cycle determines civic life. Courts close for the annual harvest known as The Crush; by old treaty, even wars and trade embargoes are suspended until the last press falls silent.</p></article><article><span>The divided soil</span><p>Dry-Landers include citizens unable to tolerate alcohol and people stripped of vineyard rights. Many are pushed into harsh rocky regions unsuitable for agriculture, where they quarry stone and watch wealthy vineyard families turn land ownership into political voice.</p></article><article><span>Weight of value</span><p>Commerce moves in small, heavy coins cast from bronze around petrified grape seeds. Each irregular center preserves a genuine seed, making the currency difficult to counterfeit and impossible to forget in a pocket.</p></article></div>
-    </section>
-
-    <section class="chapter cuisine" id="cuisine" data-nav="Cuisine">
-      <div class="section-number">VI · THE TABLE</div>
-      <div class="section-heading narrow reveal"><p class="kicker">The long Mediterranean table</p><h2>A civilization served family-style</h2><p>Dionysian cuisine favors sun, salt, smoke, and patient aging. Communal meals settle arguments; vineyard feasts repay a season of shared labor; harvest banquets stretch from the first pressed grape until the lamps of the Dusk Moths dim at dawn.</p></div>
-      <div class="feast-table reveal" role="img" aria-label="An illustrated Dionysian feast of bread, cheeses, olives, nuts, honey, and a slow-braised festival dish">
-        <div class="feast-glow" aria-hidden="true"></div>
-        <div class="feast-board" aria-hidden="true">
-          <span class="feast-food bread-loaf"><i></i><i></i><i></i></span>
-          <span class="feast-food cheese-wheel"><i></i></span>
-          <span class="feast-food olive-bowl"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="feast-food nut-bowl"><i></i><i></i><i></i><i></i></span>
-          <span class="feast-food honey-jar"><i></i></span>
-          <span class="feast-food braise-pot"><i></i><i></i><i></i></span>
-        </div>
-        <div class="feast-caption"><span>Harvest table · Amaranth coast</span><strong>Six offerings, one shared table</strong></div>
-      </div>
-      <div class="menu-gallery">
-        <article class="dish-card reveal"><div class="dish dish-one" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Cellar board</span><h3>Aged &amp; Cultured</h3><p>Aged sheep’s milk cheeses resembling Manchego and Pecorino sit beside creamy herb-coated goat cheese, marinated olives, and thick slices of crusty sourdough bread.</p></div></article>
-        <article class="dish-card reveal"><div class="dish dish-two" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Vineyard spread</span><h3>Salt, Honey &amp; Flame</h3><p>Rustic flatbreads carry roasted almonds, walnuts, and pistachios, with honeycomb, fig jam, and whipped feta flooded with green olive oil for dipping.</p></div></article>
-        <article class="dish-card reveal"><div class="dish dish-three" aria-hidden="true"><i></i><b></b><em></em></div><div><span>Ceremonial table</span><h3>The Braised Vintages</h3><p>Rich, slow-cooked festival dishes inspired by coq au vin and beef bourguignon arrive in black clay cauldrons, their sauces deepened with estate wine and winter herbs.</p></div></article>
-      </div>
-    </section>
-
-    <section class="chapter transportation" id="transportation" data-nav="Transportation">
-      <div class="section-number">VII · THE HARVEST ROADS</div>
-      <div class="transport-layout">
-        <div class="section-heading reveal"><p class="kicker">Oak giants in motion</p><h2>Barrel Rovers</h2><p>Large all-terrain vehicles shaped like enormous oak wine barrels climb where ordinary wheels would slide. Their ribbed rolling mechanisms grip steep terraces and pivot independently over stones, while an inner suspended cabin stays upright around cargo, workers, and precious fruit.</p></div>
-        <div class="route-visual rover-visual reveal" role="img" aria-label="Illustration of a giant oak Barrel Rover crossing steep vineyard terraces"><div class="rover"><span class="rover-wheel"></span><span class="rover-cabin"></span><i></i><i></i><i></i></div><div class="terraces"></div><div class="transport-key"><span><i></i>Harvest convoy</span><strong>CR-08</strong><small>upper terraces</small></div></div>
-      </div>
-      <div class="transport-modes reveal"><div><span>Construction</span><h3>Whispering Oak Shell</h3><p>Layered staves flex under impact while bronze hoops hold the body tight.</p></div><div><span>Purpose</span><h3>Terrace Hauling</h3><p>Rovers carry pickers, tools, and grape crates without crushing narrow paths.</p></div><div><span>Harvest meaning</span><h3>The Crush Convoys</h3><p>At harvest, decorated rovers roll in processions whose bells announce the first fruit.</p></div></div>
-    </section>
-
-    <section class="chapter beliefs" id="beliefs" data-nav="Beliefs">
-      <div class="section-number">VIII · THE UNSEEN</div>
-      <div class="belief-layout">
-        <div class="sacred-calendar reveal" aria-label="Interactive calendar of the Sacred Seasons"><div class="calendar-center"><span id="sacred-symbol">❧</span><strong id="sacred-title">Planting</strong><small id="sacred-meaning">Renewal and hope</small></div><button class="sacred-stage active" data-sacred="planting" style="--a:0deg"><i>❧</i><span>Planting</span></button><button class="sacred-stage" data-sacred="pruning" style="--a:72deg"><i>✂</i><span>Pruning</span></button><button class="sacred-stage" data-sacred="crushing" style="--a:144deg"><i>●</i><span>Crushing</span></button><button class="sacred-stage" data-sacred="fermentation" style="--a:216deg"><i>◐</i><span>Fermentation</span></button><button class="sacred-stage" data-sacred="uncorking" style="--a:288deg"><i>✦</i><span>Uncorking</span></button></div>
-        <div class="section-heading reveal"><p class="kicker">The Sacred Seasons</p><h2>Life follows the vine</h2><p>Dionysian spirituality moves through five agricultural acts: planting, pruning, crushing, fermentation and its patient interval of aging, then spring uncorking. Homes, temples, and civic halls are built around circular courtyards whose openings track these rites; festivals and daily manners likewise teach that growth requires both joyful labor and deliberate restraint.</p><div class="season-detail" aria-live="polite"><div><span>Tradition</span><p id="sacred-tradition">Families press the first seeds into shared soil and garland their doors with new shoots.</p></div><div><span>Celebration</span><p id="sacred-celebration">The Lantern Sowing fills the terraces with small gold lights and hopeful songs.</p></div></div><div class="tenet-list"><button data-tenet="planting">Planting <span>Renewal and hope; doors are garlanded with fresh shoots.</span></button><button data-tenet="pruning">Pruning <span>Sacrifice and discipline; citizens set aside habits that hinder growth.</span></button><button data-tenet="crushing">Crushing <span>Cooperation and abundance, celebrated through shared labor.</span></button><button data-tenet="fermentation">Fermentation and aging in winter <span>Silence, patience, and reflection in lamp-lit cellars.</span></button><button data-tenet="uncorking">Uncorking in spring <span>Celebration, music, and renewal spill into every street.</span></button></div></div>
-      </div>
-    </section>
-
-    <section class="chapter resources" id="resources" data-nav="Resources">
-      <div class="section-number">IX · THE GIFTS</div>
-      <div class="section-heading reveal"><p class="kicker">Forest craft &amp; buried sunlight</p><h2>Two resources built a world</h2><p>Dionysus prizes materials that cooperate with time. One tells cellar masters when to open a barrel; the other turns daytime radiance into a shield against frost.</p></div>
-      <div class="resource-grid two-up">
-        <article class="resource-card reveal"><div class="resource-orb orb-oak" role="img" aria-label="Cross-section of a Whispering Oak barrel emitting golden sound waves"></div><span>Northern aromatic timber</span><h3>Whispering Oak</h3><p>This dense wood is crafted into the planet’s finest aging barrels. As a vintage reaches peak maturity, the staves naturally produce a soft humming sound—part acoustic phenomenon, part treasured cellar omen. Northern forest charters make the oak economically powerful, ritually important, and strictly replanted.</p><strong class="resource-fact">Listen for: a low, steady chord</strong></article>
-        <article class="resource-card reveal"><div class="resource-orb orb-quartz" role="img" aria-label="A glowing golden shard of Sun-Crushed Quartz"></div><span>Solar mineral</span><h3>Sun-Crushed Quartz</h3><p>Golden crystals beneath vineyard soils absorb solar energy by day and release warmth at night. Embedded under terraces, roads, and walls, they protect crops from freezing temperatures and provide gentle domestic heat—making quartz seams both technological infrastructure and coveted estate wealth.</p><strong class="resource-fact">Thermal cycle: dusk to first light</strong></article>
-      </div>
-    </section>
-
-    <section class="chapter activities" id="activities" data-nav="Activities">
-      <div class="section-number">X · FIELD EXPERIENCES</div>
-      <div class="section-heading narrow reveal"><p class="kicker">Rhythm below, fragrance above</p><h2>Join the celebration</h2><p>Entertainment on Dionysus is rarely passive. Visitors are invited to step into the harvest’s rhythm on the ground—or float above it through an atmosphere perfumed by the world below.</p></div>
-      <div class="activity-list">
-        <article class="activity reveal"><span class="activity-time">THE CRUSH · ALL DAY</span><div class="activity-art art-stomp"><i></i></div><div><h3>The Great Stomp</h3><p>Once a year, stadium-sized vats open across the entire planet. Thousands crush grapes in coordinated steps while musicians build faster rhythms from drums, pipes, and barrel hoops. Colored sashes identify neighborhoods; the last team still in time leads the closing procession. The festival celebrates cooperation, rhythm, and the ancient work of harvest.</p><button class="text-button" data-toast="The Great Stomp added to your field log.">Add to field log</button></div></article>
-        <article class="activity reveal"><span class="activity-time">GOLDEN HOUR · 04H</span><div class="activity-art art-cloud"><i></i></div><div><h3>Cloud-Tasting</h3><p>Hot-air balloons rise over the vineyards in silent flotillas. Guides invite travelers to sample fragrant atmospheric vapors—fig near the valleys, toasted spice above the terraces, wildflower over the northern forest—without ever touching the wine oceans below. Flights end with a traditional toast as the balloons descend.</p><button class="text-button" data-toast="Cloud-Tasting added to your field log.">Add to field log</button></div></article>
-      </div>
-      <div class="travel-planner reveal">
-        <div class="planner-heading"><span>PLANETARY PASS · CUSTOM ROUTE</span><h3>Plan your visit</h3><p>Select the places calling to you. The archive will arrange them into a practical multi-day journey.</p></div>
-        <fieldset class="destination-grid"><legend class="sr-only">Choose destinations</legend><label><input type="checkbox" value="estates"><span><i>❧</i><strong>Vineyard estates</strong><small>Terraces and family cellars</small></span></label><label><input type="checkbox" value="mountains"><span><i>●</i><strong>Grape mountains</strong><small>High passes and round peaks</small></span></label><label><input type="checkbox" value="archives"><span><i>▤</i><strong>Cellar Archives</strong><small>History beneath the city</small></span></label><label><input type="checkbox" value="stomp"><span><i>♫</i><strong>Great Stomp</strong><small>Planetwide harvest rhythm</small></span></label><label><input type="checkbox" value="cloud"><span><i>◌</i><strong>Cloud-Tasting</strong><small>Golden-hour balloon flight</small></span></label><label><input type="checkbox" value="forest"><span><i>♧</i><strong>Northern forests</strong><small>Whispering Oak trails</small></span></label></fieldset>
-        <button class="planner-button" id="generate-itinerary">Generate itinerary</button>
-        <div class="itinerary-output" id="itinerary-output" aria-live="polite"><span>Your route is waiting</span><p>Choose at least one destination, then generate your field itinerary.</p></div>
-      </div>
-    </section>
-
-    <section class="chapter creatures" id="creatures" data-nav="Creatures">
-      <div class="section-number">XI · CREATURE FIELD GUIDE</div>
-      <div class="section-heading reveal"><p class="kicker">Four companions of the vine</p><h2>Famous creatures</h2><p>In Dionysian folklore, a healthy vineyard is never truly quiet. Wings stir above the flowers, trained noses test the soil, and tiny guardians curl around the barrels below.</p></div>
-      <div class="creature-grid">
-        <article class="creature-card reveal" data-creature="wyrm"><div class="creature-sigil wyrm" aria-hidden="true">ϟ</div><span>Cellar guardian</span><h3>Cellar Wyrms</h3><p>Friendly, ferret-sized dragons inhabit underground aging caves. They eat wood-boring pests, sleep coiled around warm barrel hoops, and fiercely protect the barrels they choose. Cellar masters leave ceramic heat-stones beside the oldest vintages to encourage a wyrm to nest there.</p><small>Traveler tip: offer a toasted walnut, never touch the chosen barrel.</small></article>
-        <article class="creature-card reveal" data-creature="nectar"><div class="creature-sigil nectar" aria-hidden="true">✣</div><span>Nocturnal pollinator</span><h3>Nectar Moths</h3><p>Enormous velvet-winged moths pollinate night-blooming grapevines. Each wingbeat releases shimmering, sweet-smelling dust, turning midnight vineyards into drifting constellations.</p><small>Look for: silver-gold pollen on moonlit leaves.</small></article>
-        <article class="creature-card reveal" data-creature="dusk"><div class="creature-sigil dusk" aria-hidden="true">✦</div><span>Domestic companion</span><h3>Dusk Moths</h3><p>Docile and palm-sized, Dusk Moths glow with bioluminescent wings. They follow familiar voices through the house and serve as living lanterns during evening meals.</p><small>Favorite treat: sugared night-bloom petals.</small></article>
-        <article class="creature-card reveal" data-creature="hound"><div class="creature-sigil hound" aria-hidden="true">●</div><span>Vineyard working animal</span><h3>Truffle Hounds</h3><p>These short-legged, broad-nosed canines can smell rot, fungal infections, and spoiled fruit beneath layers of soil and leaf. A skilled pair can survey an estate before breakfast.</p><small>Known for: serious work and spectacular snoring.</small></article>
-      </div>
-      <div class="bestiary-profile reveal" id="bestiary-profile" aria-live="polite"><div class="profile-mark" id="creature-mark">ϟ</div><div><span id="creature-class">CELLAR GUARDIAN</span><h3 id="creature-name">Cellar Wyrm</h3><dl><div><dt>Appearance</dt><dd id="creature-appearance">A ferret-sized dragon with copper scales, velvet ears, and an ember-warm tail.</dd></div><div><dt>Habitat</dt><dd id="creature-habitat">Underground aging caves and the warm hoops of old barrels.</dd></div><div><dt>Behavior</dt><dd id="creature-behavior">Curious, territorial around chosen barrels, and fond of toasted walnuts.</dd></div><div><dt>Role in society</dt><dd id="creature-role">Protects vintages by eating wood-boring pests.</dd></div><div><dt>Interesting fact</dt><dd id="creature-fact">A sleeping wyrm changes its scale color to match the barrel it guards.</dd></div></dl></div></div>
-    </section>
-
-    <section class="chapter legends" id="legends" data-nav="Figures">
-      <div class="legend-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="section-number">XII · HISTORICAL &amp; CULTURAL FIGURES</div>
-      <div class="legend-copy figure-intro reveal"><p class="kicker">Two people who can change a vintage</p><h2>Maestro &amp; critic</h2><p>One shapes wine with music. The other can reshape an entire market with the smallest movement of her face. Together, they embody Dionysus’s reverence for sensory judgment—and its fear of public opinion.</p></div>
-      <div class="figure-grid">
-        <article class="figure-card reveal"><div class="portrait maestro" aria-hidden="true"><i></i><span></span></div><div><span class="data-label">Composer of the resonant vintage</span><h3>Maestro Merlot</h3><p>Born above a cooper’s workshop, Maestro Merlot learned pitch from the hum of Whispering Oak. He became a celebrated composer by building enormous glass harmonicas, each bowl filled with a different vintage. Players circle the instrument, drawing wet fingers along crystal rims until an entire cellar seems to sing.</p><p>Audiences insist his music subtly influences the flavors of nearby wine: bright modes sharpen citrus notes, while low chords deepen smoke and plum. Estates now commission private “finishing concerts” before important uncorkings.</p><small><strong>Trivia:</strong> Merlot travels with exactly forty-nine tuned glasses and refuses to perform during Fermentation Fog, claiming the mist “holds a note too long.”</small><div class="figure-actions"><button class="text-button" data-figure="merlot">Open full biography</button><button class="audio-button" id="story-button"><i></i><span>Hear a cellar tone</span></button></div></div></article>
-        <article class="figure-card reveal"><div class="portrait swift" aria-hidden="true"><i></i><span></span></div><div><span class="data-label">The galaxy’s most feared wine critic</span><h3>Sommela Swift</h3><p>Sommela Swift began as a cellar archivist, able to identify a year from the mineral trace on a cork. Her reviews became so influential that a single raised eyebrow can collapse a vineyard’s stock value overnight. Merchants watch her face before they read her words.</p><p>Swift’s cultural power is controversial: vineyard heirs court her approval, while Dry-Lander writers criticize the idea that one palate can decide thousands of livelihoods. She answers by publishing blind tastings and exposing estates that disguise weak harvests with prestige.</p><small><strong>Trivia:</strong> Her highest praise—“I would remember this”—has appeared only three times. She carries her own plain bronze cup and never accepts a jeweled one.</small><div class="figure-actions"><button class="text-button" data-figure="swift">Open full biography</button></div></div></article>
-      </div>
-      <div class="figure-profile reveal" id="figure-profile" aria-live="polite"><span id="figure-era">THE RESONANT ERA · 4760–PRESENT</span><h3 id="figure-name">Maestro Merlot</h3><p id="figure-description">Composer, acoustic researcher, and creator of the forty-nine-glass vintage harmonica.</p><div><section><span>Achievements</span><ul id="figure-achievements"><li>Founded the Conservatory of Resonant Cellars.</li><li>Composed the ceremonial Uncorking Suite.</li><li>Mapped the natural chords of Whispering Oak.</li></ul></section><blockquote id="figure-quote">“A vintage remembers the room in which it learned to sing.”</blockquote></div></div>
-      <div class="final-mark reveal"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7c5 18 17 20 34 21-13 9-15 23-8 40-17-3-29 7-27 27-8-16-21-22-38-14 8-16 2-30-12-40 18 0 31-13 31-34Z"/><circle cx="50" cy="49" r="12"/></svg><span>THE ARCHIVE CONTINUES</span></div>
-    </section>
-  </main>
-
-  <footer><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg><span>Dionysus</span></a><p>A fictional world atlas · Crafted among the stars</p><a href="#home">Return to orbit</a></footer>
-  <button class="tour-launch" id="tour-launch" aria-controls="guided-tour"><span aria-hidden="true">◉</span> Begin Guided Tour</button>
+    <section class="destination-portal" id="destinations"><div class="portal-intro reveal"><p class="kicker">Choose a course</p><h2>Twelve paths across a living world</h2><p>Travel independently through the planetary archive. Every destination opens a focused expedition with its own stories, illustrations, and interactive fieldwork.</p></div><div class="destination-grid-home"><a class="destination-card reveal" href="geography/">
+  <div class="portal-art art-geography" role="img" aria-label="Illustrated view of Geography & Landscape"><i></i><i></i><i></i><span></span></div>
+  <div><span>Cartography of abundance</span><h2>Geography & Landscape</h2><p>Wine-dark oceans, grape-shaped mountains, and terrace cities carved into living hills.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="weather/">
+  <div class="portal-art art-weather" role="img" aria-label="Illustrated view of Weather & Natural Disasters"><i></i><i></i><i></i><span></span></div>
+  <div><span>A living atmosphere</span><h2>Weather & Natural Disasters</h2><p>Golden yeast, violet fog, and falling spores transform every journey and harvest.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="society/">
+  <div class="portal-art art-society" role="img" aria-label="Illustrated view of Family Structure & Pets"><i></i><i></i><i></i><span></span></div>
+  <div><span>Life on the estates</span><h2>Family Structure & Pets</h2><p>Multigenerational homes share their vineyards with luminous moths and working hounds.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="education/">
+  <div class="portal-art art-education" role="img" aria-label="Illustrated view of Education"><i></i><i></i><i></i><span></span></div>
+  <div><span>Knowledge must breathe</span><h2>Education</h2><p>Debate, archives, and fermentation science turn inherited traditions into living knowledge.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="government/">
+  <div class="portal-art art-government" role="img" aria-label="Illustrated view of Government & Economy"><i></i><i></i><i></i><span></span></div>
+  <div><span>Power in purple</span><h2>Government & Economy</h2><p>The Purple Ascendancy governs a world divided by land, vintage, wealth, and privilege.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="cuisine/">
+  <div class="portal-art art-cuisine" role="img" aria-label="Illustrated view of Food & Cuisine"><i></i><i></i><i></i><span></span></div>
+  <div><span>The long table</span><h2>Food & Cuisine</h2><p>Mediterranean abundance meets the patient craft of the cellar at every communal feast.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="transportation/">
+  <div class="portal-art art-transportation" role="img" aria-label="Illustrated view of Transportation"><i></i><i></i><i></i><span></span></div>
+  <div><span>Across the terraces</span><h2>Transportation</h2><p>Barrel Rovers climb vineyard roads where ordinary wheels cannot hold the slope.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="beliefs/">
+  <div class="portal-art art-beliefs" role="img" aria-label="Illustrated view of Belief System"><i></i><i></i><i></i><span></span></div>
+  <div><span>The Sacred Seasons</span><h2>Belief System</h2><p>Five acts of the vine teach renewal, sacrifice, cooperation, patience, and celebration.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="resources/">
+  <div class="portal-art art-resources" role="img" aria-label="Illustrated view of Important Resources"><i></i><i></i><i></i><span></span></div>
+  <div><span>Gifts of forest and stone</span><h2>Important Resources</h2><p>Whispering Oak and solar quartz power the planet’s cellars, homes, and harvests.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="activities/">
+  <div class="portal-art art-activities" role="img" aria-label="Illustrated view of Activities & Entertainment"><i></i><i></i><i></i><span></span></div>
+  <div><span>Enter the celebration</span><h2>Activities & Entertainment</h2><p>Join the Great Stomp below or taste the fragrant cloud belts from above.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="creatures/">
+  <div class="portal-art art-creatures" role="img" aria-label="Illustrated view of Famous Creatures"><i></i><i></i><i></i><span></span></div>
+  <div><span>A bestiary of the vine</span><h2>Famous Creatures</h2><p>Meet the guardians, pollinators, companions, and working animals of Dionysus.</p><strong>Enter destination</strong></div>
+</a>
+<a class="destination-card reveal" href="legends/">
+  <div class="portal-art art-legends" role="img" aria-label="Illustrated view of Famous Figures & History"><i></i><i></i><i></i><span></span></div>
+  <div><span>Lives that shaped a world</span><h2>Famous Figures & History</h2><p>A resonant composer and a feared critic influence the memory and fate of every vintage.</p><strong>Enter destination</strong></div>
+</a></div></section>
+  </main><footer><a class="brand" href=""><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 7 7 8 13 8-5 4-6 9-3 15-7-1-11 3-10 11-3-6-8-8-14-5 3-6 1-11-4-15 7 0 11-5 12-14Z"/><circle cx="20" cy="19" r="5"/></svg><span>Dionysus</span></a><p>A fictional world atlas · Crafted among the stars</p><a href="">Return to planet</a></footer><button class="tour-launch" id="tour-launch" data-start-tour aria-controls="guided-tour"><span aria-hidden="true">◉</span> Begin Guided Tour</button>
   <aside class="tour-panel" id="guided-tour" aria-label="Guided planetary tour" hidden>
     <div class="tour-topline"><span>PLANETARY AUDIO GUIDE</span><button class="tour-close" id="tour-close" aria-label="Exit guided tour">Close</button></div>
     <div class="tour-progress" aria-hidden="true"><span id="tour-progress-bar"></span></div>
     <div class="tour-meta"><span id="tour-counter">1 / 12</span><span id="tour-audio-status" role="status" aria-live="polite">Text guide ready</span></div>
-    <h2 id="tour-title">Introduction</h2>
-    <p id="tour-script" aria-live="polite"></p>
+    <h2 id="tour-title">Introduction</h2><p id="tour-script" aria-live="polite"></p>
     <div class="tour-audio-controls" role="group" aria-label="Narration audio controls"><button id="tour-play">Play</button><button id="tour-pause">Pause</button><button id="tour-resume">Resume</button><button id="tour-stop">Stop</button><button id="tour-mute" aria-pressed="false">Mute</button></div>
     <div class="tour-navigation"><button id="tour-previous">Previous Section</button><button id="tour-next">Next Section</button></div>
-  </aside>
-  <div class="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+  </aside><div class="toast" role="status" aria-live="polite"></div></body></html>
