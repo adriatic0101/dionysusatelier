@@ -35,13 +35,7 @@ jobs:
           test -s dist/multipage.css
           test -s dist/site.js
           node --check dist/site.js
-          for route in geography weather society education government cuisine transportation beliefs resources activities creatures legends; do
-            test -s "dist/$route/index.html"
-          done
-          if grep -REq '(href|src)="/' dist --include='*.html'; then
-            echo "Root-relative asset path found; GitHub project Pages requires relative paths."
-            exit 1
-          fi
+          node scripts/check-site.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

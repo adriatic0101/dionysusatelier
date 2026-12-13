@@ -1,71 +1,71 @@
-# Dionysus — The Living Vintage
+# Dionysus — Le monde du vin
 
-An immersive, responsive planetary encyclopedia and travel experience for the fictional world of Dionysus.
+Une encyclopédie planétaire immersive et responsive consacrée au monde imaginaire de Dionysus.
 
-**Live site:** https://adriatic0101.github.io/dionysusatelier/
+**Site en ligne :** https://adriatic0101.github.io/dionysusatelier/
 
-## Features
+## Fonctionnalités
 
-- A cinematic portal homepage and twelve dedicated worldbuilding destinations
-- Animated planet, starfield, panoramic map, weather simulator, and Sacred Seasons calendar
-- Interactive bestiary, biographies, Symposium Exam, and custom travel itineraries
-- Optional 12-stop narrated tour using the browser Web Speech API
-- Keyboard navigation, visible focus states, reduced-motion support, and text fallbacks
-- Procedural CSS/SVG-style illustrations with no downloaded image assets
-- Fully static HTML, CSS, and JavaScript with no backend or build step
+- Une page d’accueil cinématographique et douze destinations distinctes
+- Une planète animée, un ciel étoilé, une carte panoramique et un simulateur de climat
+- Un bestiaire, des biographies, l’Examen du symposium et des itinéraires personnalisés
+- Une visite guidée de douze étapes avec narration française facultative
+- Une navigation au clavier, des états de focus visibles et un mode de mouvement réduit
+- Des illustrations procédurales en CSS, sans images externes
+- Un site entièrement statique en HTML, CSS et JavaScript
 
-## Project structure
+## Structure du projet
 
 ```text
 dist/
-  index.html          Planetary portal homepage
-  geography/          Geography and interactive map page
-  weather/            Weather simulator page
-  society/            Family, estate, and pets page
-  education/          Academies and Symposium Exam page
-  government/         Government and economy page
-  cuisine/            Food and cuisine page
-  transportation/     Barrel Rover page
-  beliefs/            Sacred Seasons page
-  resources/          Natural resources page
-  activities/         Festivals and travel planner page
-  creatures/          Interactive bestiary page
-  legends/            Historical figures page
-  styles.css          Core layout and visual system
-  immersive.css       Illustrated scenes and atmospheric animation
-  interactions.css    Interactive tools, responsive polish, and tour UI
-  multipage.css       Portal, shared navigation, and destination-page styling
-  site.js             Shared, page-aware browser interactions
+  index.html          Accueil et portail planétaire
+  geography/          Géographie et carte interactive
+  weather/            Simulateur de climat
+  society/            Famille, domaines et animaux
+  education/          Académies et Examen du symposium
+  government/         Gouvernement et économie
+  cuisine/            Gastronomie
+  transportation/     Véhicules-tonneaux
+  beliefs/            Saisons sacrées
+  resources/          Ressources naturelles
+  activities/         Fêtes et organisateur de voyage
+  creatures/          Bestiaire interactif
+  legends/            Personnages historiques
+  styles.css          Mise en page et système visuel
+  immersive.css       Illustrations et animations atmosphériques
+  interactions.css    Outils interactifs et visite guidée
+  multipage.css       Navigation et styles des pages
+  site.js             Interactions partagées entre les pages
 .github/workflows/
-  deploy.yml          GitHub Pages deployment workflow
+  deploy.yml          Déploiement GitHub Pages
 ```
 
-All website assets use relative paths, so `dist/` can be published as the site root under `/dionysusatelier/`.
+Toutes les ressources utilisent des chemins relatifs. Le dossier `dist/` peut donc être publié sous `/dionysusatelier/`.
 
-## Run locally
+## Lancer le site localement
 
-From the repository root:
+Depuis la racine du dépôt :
 
 ```sh
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080/ in a browser. No package installation is required. Use a local server so directory routes such as `/geography/` behave exactly as they do on GitHub Pages.
+Ouvrez http://localhost:8080/ dans un navigateur. Aucune installation n’est nécessaire. Le serveur local permet aux routes comme `/geography/` de fonctionner comme sur GitHub Pages.
 
-## Publish with GitHub Pages
+## Publier avec GitHub Pages
 
-The included workflow automatically deploys `dist/` whenever a commit is pushed to `main`.
+Le workflow inclus publie automatiquement `dist/` après chaque envoi sur la branche `main`.
 
-1. Push the repository to GitHub.
-2. Open **Settings → Pages** in the repository.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Push to `main`, or open **Actions → Deploy Dionysus to GitHub Pages → Run workflow**.
-5. Wait for the workflow’s `Publish dist directory` job to complete.
+1. Envoyez le dépôt sur GitHub.
+2. Ouvrez **Settings → Pages** dans le dépôt.
+3. Dans **Build and deployment**, choisissez **GitHub Actions** comme source.
+4. Envoyez les changements sur `main`, ou lancez manuellement le workflow dans **Actions**.
+5. Attendez la fin du travail **Publish dist directory**.
 
-The published URL is:
+Le site sera disponible ici :
 
 ```text
 https://adriatic0101.github.io/dionysusatelier/
 ```
 
-If a deployment fails, check the workflow log first. It verifies the homepage, all twelve route entry points, required stylesheets, project-relative paths, and JavaScript syntax before uploading the Pages artifact.
+Si le déploiement échoue, consultez les journaux du workflow. Il vérifie les treize pages, les liens relatifs, les feuilles de style et la syntaxe JavaScript avant la publication.
