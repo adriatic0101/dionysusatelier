@@ -41,3 +41,15 @@ body{padding-top:0}.multipage-header{background:rgba(16,9,20,.88);border-color:r
 :lang(fr) .destination-card h2,:lang(fr) .explore-panel a span,:lang(fr) .destination-navigation strong{hyphens:auto;overflow-wrap:anywhere}
 :lang(fr) .tour-audio-controls button{padding-inline:.35rem}
 @media(max-width:700px){:lang(fr) .page-hero h1{font-size:clamp(2.35rem,10.5vw,4.1rem)}:lang(fr) .destination-navigation small{letter-spacing:.08em}}
+
+/* Compact planetary audio player */
+body.tour-open{overflow:hidden}
+body.tour-open:before{content:"";position:fixed;z-index:105;inset:0;background:rgba(8,4,10,.58);backdrop-filter:blur(3px)}
+.tour-panel{inset:50% auto auto 50%;width:min(520px,92vw);max-height:80vh;overflow-y:auto;translate:-50% -50%;padding:22px;border:1px solid rgba(212,175,55,.72);border-radius:16px;background:linear-gradient(145deg,rgba(47,21,51,.98),rgba(18,9,21,.99));box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 38px rgba(75,35,84,.3)}
+.tour-topline{min-height:32px}.tour-topline>span{font-size:.68rem;letter-spacing:.16em}.tour-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid rgba(212,175,55,.25);border-radius:50%;font-size:1.25rem;line-height:1;color:var(--cream)}.tour-close:hover{border-color:var(--gold);background:rgba(212,175,55,.1)}
+.tour-progress{height:2px;margin:.75rem 0 .55rem;border-radius:999px}.tour-meta{font-size:.68rem;letter-spacing:.08em}.tour-panel h2{margin:.8rem 0 .55rem;font-size:clamp(1.75rem,5vw,2rem);line-height:1.15;text-transform:uppercase}.tour-panel>p{min-height:0;margin:.4rem 0 1rem;font-size:clamp(.94rem,2.2vw,1rem);line-height:1.6}
+.tour-audio-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}.tour-audio-controls button{flex:1 1 auto;min-width:max-content;min-height:36px;padding:.45rem .65rem;border-radius:8px;font-size:.72rem;line-height:1}
+.tour-navigation{gap:.5rem;margin-top:.5rem}.tour-navigation button{min-height:40px;padding:.55rem .75rem;border-radius:8px;font-size:.74rem}.tour-navigation button:last-child{background:var(--gold)}
+@media(max-width:560px){.tour-panel{width:94vw;max-height:80svh;padding:20px}.tour-audio-controls button{flex:1 1 calc(33.333% - .4rem)}.tour-panel h2{font-size:1.75rem}.tour-panel>p{font-size:.94rem}}
+@media(max-width:370px){.tour-audio-controls button{flex-basis:calc(50% - .4rem)}.tour-navigation{align-items:stretch}.tour-navigation button{padding-inline:.4rem}}
+@media(prefers-reduced-motion:reduce){body.tour-open:before{backdrop-filter:none}}
